@@ -32,7 +32,7 @@ TOPICS = {
 }
 
 MODELS = {
-    "Claude 系": ["claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5", "claude-fable-5-1"],
+    "Claude 系": ["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5", "claude-fable-5-1"],
     "GPT 系": ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.5", "gpt-5.4", "gpt-image-2", "gpt-image-2-d"],
     "Gemini / Grok": ["gemini-3.8-flash", "grok-4.7", "grok-4.5"],
     "国产线": ["glm-5.3-flash", "deepseek-v4", "deepseek-v4-pro-0813", "deepseek-v4-flash-0731", "kimi-k3", "minimax-h3"],
@@ -59,7 +59,7 @@ META = [
 (16,"token-billing-reconcile","API 中转站 Token 扣费对不上：四类原因排查","从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。","token扣费对不上",["中转站偷量","账单对不上","usage字段"],"billing",[13,27,29]),
 (17,"api-relay-benchmark","稳定好用的中转站怎么压测：TTFT 与 P95 延迟","六个可观测指标、五组真实样本、白天与晚高峰时间窗、并发阶梯、故障注入、记录表模板与上线硬线。","稳定好用的中转站",["中转站压测","P95延迟","流式中断率"],"selection",[6,1,4]),
 (18,"enterprise-llm-gateway-checklist","企业选大模型 API 中转站：发票、对公与子账号清单","财务 / 法务 / 运维三组视角、九项采购验收表、按真实业务跑的技术验证、费用口径写进合同，以及托管中转的结构性边界。","企业级API中转站",["中转站开发票","对公结算","子账号管理"],"selection",[2,23,4]),
-(19,"llm-relay-model-list-2026","AI 中转站支持哪些模型：2026 型号 ID 整理","30 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。","AI中转站模型列表",["中转站支持哪些模型","gpt-6-sol","claude-opus-5-5"],"models",[7,8,20]),
+(19,"llm-relay-model-list-2026","AI 中转站支持哪些模型：2026 型号 ID 整理","32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。","AI中转站模型列表",["中转站支持哪些模型","gpt-6-sol","claude-opus-5-5"],"models",[7,8,20]),
 (20,"gpt-image-2-api-relay","gpt-image-2 生图 API 中转：调用与批量跑","图像端点与文本端点差异、按次计费口径、上传体积、超时重试、结果落地、批量前检查清单与排错表。","gpt-image-2 API",["gpt-image-2-d","生图API中转","GPT图像生成国内直连"],"models",[21,19,9]),
 (21,"seedance-video-api-relay","Seedance 视频生成 API 中转：异步任务与轮询","提交—轮询—转存的任务状态机、幂等提交、指数退避、临时 URL、按次计费，附可复用代码骨架与上线检查清单。","Seedance视频生成API",["doubao-seedance-fast","视频模型中转","异步任务轮询"],"models",[20,19,5]),
 (22,"domestic-llm-api-aggregator","国产模型中转 API：DeepSeek、GLM、Kimi、MiniMax 混合调度","按任务分档的降级链、升级触发条件、缓存与峰谷计价、跨家族兜底，以及带日期后缀型号 ID 的实测细节。","国产模型中转API",["DeepSeek API聚合","GLM Kimi MiniMax","一个Key多家模型"],"models",[19,28,27]),
@@ -73,6 +73,7 @@ META = [
 (30,"indie-dev-llm-api-starter","个人开发者低成本调用大模型 API：小额试用路线","三条免费 / 自建 / 聚合路线对比、六步上手、免费额度四条纪律、不碰无限套餐与充值赠送的理由。","个人开发者大模型API",["免费大模型API","学生党GPT API","小额试用中转站"],"selection",[2,15,19]),
 (31,"gpt-6-1-6-2-astra-sol-terra","GPT-6.2 Astra 与 Sol 怎么选：6.1 到 6.2 四个型号对照","把 gpt-6.1-sol、gpt-6.1-terra、gpt-6.2-astra、gpt-6.2-sol 放回同一条时间线，对照价格与官方评测口径，附轻中重三档绑法和接入五个检查点。","GPT-6.2 Astra",["gpt-6.2-sol","gpt-6.1-terra","GPT-6.1 Sol"],"models",[7,19,27]),
 (32,"gpt-6-3-astra","GPT-6.3 Astra 发布：gpt-6.3-astra 价格、能力与 6.2 对比","GPT-6.3 Astra（gpt-6.3-astra）12 月 11 日发布：标准价仍为 $8/$40，新增原生音频、视频理解与最长 24 小时持续推理，附官方评测数据、迁移清单与三档绑法。","gpt-6.3-astra",["GPT-6.3 Astra","GPT-6.3 发布","GPT-6.3 价格","GPT-6.3 视频理解","gpt-6.3"],"models",[19,31,7]),
+(33,"claude-opus-5-6-sonnet-5-6","Claude Opus 5.6 与 Sonnet 5.6 发布：同价升级、评测对比与迁移清单","Anthropic 12 月 21 日发布 Claude Opus 5.6（claude-opus-5-6）与 Sonnet 5.6（claude-sonnet-5-6）：同价换代 $4/$20 与 $2/$10，附官方评测、安全护栏、API 迁移坑与选型建议。","Claude Opus 5.6",["claude-opus-5-6","Claude Sonnet 5.6","claude-sonnet-5-6","Claude 5.6 发布"],"models",[8,19,32]),
 ]
 META_BY_NO = {m[0]: m for m in META}
 
@@ -551,7 +552,7 @@ def main():
     # ---- 型号页 ----
     model_links = {7: "GPT", 8: "Claude", 9: "Gemini", 10: "Grok", 20: "生图", 21: "视频", 22: "国产"}
     mb = ['<h1>2026 中转站模型 ID 索引</h1>',
-          '<p class="section-desc">按家族整理的 30 个型号 ID。聚合平台的模型名是平台自维护的别名，'
+          '<p class="section-desc">按家族整理的 32 个型号 ID。聚合平台的模型名是平台自维护的别名，'
           '不必然等于厂商官方版本号；每次上线前用 <code>/v1/models</code> 拉一次当前列表，别照抄任何教程。</p>',
           '<div class="cta"><strong>校验脚本：</strong><code>curl -sS "https://token173.net/v1/models" -H "Authorization: Bearer $RELAY_API_KEY"</code></div>']
     for group, ids in MODELS.items():
@@ -571,7 +572,7 @@ def main():
         body="\n".join(mb), canonical="/models/",
         breadcrumbs=[("首页", "/"), ("型号索引", "")]))
     sitemap.append("/models/")
-    search_index.append({"t": "2026 中转站模型 ID 索引", "d": "30 个型号按家族分组，含校验脚本",
+    search_index.append({"t": "2026 中转站模型 ID 索引", "d": "32 个型号按家族分组，含校验脚本",
                          "u": "/models/", "k": " ".join(sum(MODELS.values(), [])), "c": "型号"})
 
     # ---- FAQ 页 ----
@@ -639,7 +640,7 @@ def main():
     # ---- 首页 ----
     home = ['<section class="hero">',
             '<h1>大模型 API 中转、聚合与接入的选型笔记</h1>',
-            '<p>好用的中转站怎么挑、国内直连 GPT 与 Claude 怎么配、倍率和账单怎么算、流式断流怎么查。32 篇按真实搜索意图组织的技术笔记，带可复现的命令、字段与记录表。</p>',
+            '<p>好用的中转站怎么挑、国内直连 GPT 与 Claude 怎么配、倍率和账单怎么算、流式断流怎么查。33 篇按真实搜索意图组织的技术笔记，带可复现的命令、字段与记录表。</p>',
             '<div class="hero-kws">']
     for k in ["好用的API中转站推荐", "靠谱的token中转站推荐", "AI中转站推荐", "老牌稳定的大模型聚合平台",
               "第三方API巨模平台", "国内直连GPT平台", "国内直连Claude平台", "GPT中转平台",
@@ -656,13 +657,13 @@ def main():
     home += [article_card(n) for n in [3, 11, 12, 25, 26, 29]]
     home += ['</div></section>', '<section class="section"><div class="section-head"><h2>型号与计费</h2><a href="/models/">型号索引 →</a></div><div class="grid">']
     home += [article_card(n) for n in [19, 7, 8, 13, 16, 27]]
-    home += ['</div></section>', '<section class="section"><div class="section-head"><h2>全部 32 篇</h2></div><div class="grid">']
+    home += ['</div></section>', '<section class="section"><div class="section-head"><h2>全部 33 篇</h2></div><div class="grid">']
     home += [article_card(m[0], compact=True) for m in META]
     home.append('</section>')
     write("index.html", shell(
         title="首页",
         seo_title="AI 中转站推荐与大模型 API 接入教程｜2026 选型笔记 - Token173",
-        desc="好用的 API 中转站推荐、靠谱的 token 中转站怎么判断、国内直连 GPT 与 Claude 配置、模型型号清单、倍率对账与报错排查。32 篇可复现的技术笔记。",
+        desc="好用的 API 中转站推荐、靠谱的 token 中转站怎么判断、国内直连 GPT 与 Claude 配置、模型型号清单、倍率对账与报错排查。33 篇可复现的技术笔记。",
         kws="AI中转站推荐,好用的API中转站推荐,靠谱的token中转站推荐,大模型API聚合平台,国内直连GPT,国内直连Claude,Token173",
         body="\n".join(home), canonical="/", page_type="home",
         breadcrumbs=[("首页", "")]))
@@ -694,7 +695,7 @@ def main():
 纯静态站点，无构建依赖、无外部 CDN、无第三方脚本。GitHub Pages 直接托管。
 
 - 站点地址：`%s/`
-- 内容源：`content/*.md`（32 篇）
+- 内容源：`content/*.md`（33 篇）
 - 构建器：`tools/build.py`
 
 ## 重新构建

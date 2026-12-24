@@ -35,6 +35,7 @@ Claude 系用在代码和长文分析上，输入侧往往远大于输出侧：�
 - 后台小任务、摘要、格式化、工具调用的小型后台请求 → 轻量型号，比如 `claude-haiku-5-5` 这一档。
 - 日常编码、单文件重构、常规分析 → `claude-sonnet-5-5` 这类，性价比和速度比较平衡。
 - 跨文件规划、架构判断、复杂调试 → `claude-opus-5-5`，必要时才上。
+- 之后发布的两款 5.6 也要知道：`claude-opus-5-6` 同价（$4/$20）但评测全面提升；`claude-sonnet-5-6` 成了免费版默认，默认 effort 档位从 High 降到 Medium。详见 [Claude Opus 5.6 与 Sonnet 5.6 发布](/articles/claude-opus-5-6-sonnet-5-6/)。
 - 还有 `claude-opus-4-8`、`claude-fable-5`、`claude-fable-5-1` 这些，控制台里能看到就顺手做组对照，别凭名字猜能力。
 
 Claude Code 这类工具会把小任务也发到默认型号上，记得把 `ANTHROPIC_DEFAULT_HAIKU_MODEL` 和 `ANTHROPIC_DEFAULT_SONNET_MODEL` 一并设好，否则后台请求会去撞一个不存在的默认 ID，报 `model not found` 还不好查。

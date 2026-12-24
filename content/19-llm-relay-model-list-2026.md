@@ -8,12 +8,16 @@
 
 | 型号 ID | 一般用在什么任务 |
 |---|---|
+| `claude-opus-5-6` | 新旗舰：长程 Agent 编码、视觉与空间理解、专业知识工作（12 月 21 日发布） |
+| `claude-sonnet-5-6` | 新一代日常主力：速度与智能平衡，高频与规模化任务 |
 | `claude-opus-5-5` | 跨文件重构、架构判断、复杂调试、长链推理 |
 | `claude-opus-4-8` | 上一代重型任务的对照组，老项目里还有在跑的 |
 | `claude-sonnet-5-5` | 日常编码、单文件修改、常规分析，性价比档 |
 | `claude-haiku-5-5` | 摘要、格式化、分类、Agent 里的小型后台请求 |
 | `claude-fable-5` | 长文写作、风格类生成，适合做 A/B 对照 |
 | `claude-fable-5-1` | 同上，小版本差异建议自己拿固定样本比 |
+
+Claude 5.6 两款的定位、价格和迁移清单，单独整理在 [Claude Opus 5.6 与 Sonnet 5.6 发布：同价升级，怎么选、怎么迁](/articles/claude-opus-5-6-sonnet-5-6/)。
 
 Claude 系用在代码和长文场景，输入侧往往远大于输出侧，缓存命中率对账单的影响比单价大。配置 Claude Code 时记得把 `ANTHROPIC_DEFAULT_HAIKU_MODEL` 和 `ANTHROPIC_DEFAULT_SONNET_MODEL` 一并指向这两个 ID，否则后台小任务会去撞一个不存在的默认型号。
 
