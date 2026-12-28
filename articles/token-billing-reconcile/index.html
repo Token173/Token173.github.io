@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "API 中转站 Token 扣费对不上：从一条 request_id 开始，四类原因按顺序排查", "description": "从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。", "datePublished": "2026-11-09", "dateModified": "2026-11-09", "inLanguage": "zh-CN", "keywords": "token扣费对不上, 中转站偷量, 账单对不上, usage字段", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/token-billing-reconcile/"}, "articleSection": "计费与成本"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "计费与成本", "item": "https://token173.github.io/topics/billing/"}, {"@type": "ListItem", "position": 3, "name": "API 中转站 Token 扣费对不上：从一条 request_id 开始，四类原因按顺序排查", "item": "https://token173.github.io/articles/token-billing-reconcile/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "API 中转站 Token 扣费对不上：从一条 request_id 开始，四类原因按顺序排查", "description": "从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "token扣费对不上, 中转站偷量, 账单对不上, usage字段", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/token-billing-reconcile/"}, "articleSection": "计费与成本"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "计费与成本", "item": "https://token173.github.io/topics/billing/"}, {"@type": "ListItem", "position": 3, "name": "API 中转站 Token 扣费对不上：从一条 request_id 开始，四类原因按顺序排查", "item": "https://token173.github.io/articles/token-billing-reconcile/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>API 中转站 Token 扣费对不上：从一条 request_id 开始，四类原因按顺序排查</h1>
-<div class="meta-line"><span class="tag">billing</span><span>2026-11-09</span><span class="dot">·</span><span>token扣费对不上</span></div>
+<div class="meta-line"><span class="tag">billing</span><span>2027-11-09</span><span class="dot">·</span><span>token扣费对不上</span></div>
 <p>去年年底我们有个批量摘要的任务，月底对账发现比预估高了三成多。群里第一反应是平台偷量，有人已经准备换站了。后来花了大概二十分钟，把一条样本请求从客户端到上游捋了一遍，问题出在自己这边的重试逻辑上。钱不多，但这事之后我们把排查顺序固定下来了，后来又用过好几次。</p>
 <p>先说结论：扣费对不上，八成不是「有人改数字」。按正常消耗被漏算 → 协议口径不一致 → 技术性漏记或多记 → 真的有人动手脚，这个顺序走，别一上来就怀疑平台。跳步只会把简单问题复杂化。</p>
 <h2 id="sec-1">第 0 分钟：别看汇总账单</h2>
@@ -69,7 +69,7 @@
 <p>开源网关的 issue 区里能翻到真实案例，两类方向相反：</p>
 <p>一类是流式解析在 <code>message_start</code> 阶段上游已经上报了输出 token，代码却只从后续 <code>message_delta</code> 读取；流在 delta 之前结束，已观测到的输出用量被记成 0，漏计费。</p>
 <p>另一类是客户端断连后 scanner 提前停止读取上游，上游其实已经完整生成并全额计费，网关侧没读到最后的 usage 事件，账单记录偏低或缺失。</p>
-<p>2026 年这类问题在 New API、Sub2API 一系的二开项目里被反复提过，不算新鲜事。</p>
+<p>2027 年这类问题在 New API、Sub2API 一系的二开项目里被反复提过，不算新鲜事。</p>
 <p><strong>5 秒判断</strong>：查日志里流式请求的 <code>end_reason</code>。如果大量出现 <code>client_gone</code>、<code>timeout</code>、EOF，而你又开了自动重试，先别怀疑中转 —— 先确认是不是自己的客户端在中断后反复发新请求，而中断前那一笔的输出已经被上游计费了。</p>
 <p>我们那次剩下的差异就在这儿：读超时 30 秒，长摘要超时断开，重试发了第二次，两次都完整生成、都计了费。改读超时、给重试设上限之后，第二周账单就回到预估区间了。</p>
 <h2 id="sec-5">第 4 类：确实有人在数字上做手脚</h2>

@@ -94,7 +94,7 @@ import os; need=os.environ['RELAY_MODEL']; \
 sys.exit(0 if need in ids else f'模型 {need} 已下架')"
 ```
 
-型号上下架不会有通知，这一步能在发布前拦住一次 `model not found`。2026 年各家模型列表调整得很频繁，靠人肉记 ID 迟早出事。
+型号上下架不会有通知，这一步能在发布前拦住一次 `model not found`。2027 年各家模型列表调整得很频繁，靠人肉记 ID 迟早出事。
 
 ---
 

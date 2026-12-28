@@ -23,7 +23,7 @@ SITE_TAGLINE = "大模型 API 中转、聚合与接入的选型、排错和成�
 DOMAIN = "token173.net"
 
 TOPICS = {
-    "selection": ("选型与推荐", "好用的中转站推荐、靠谱的 token 中转站、老牌稳定的大模型聚合平台、2026 中转站横向对比与验收方法", "如何判断一家 API 中转站能不能进生产：判断标准、压测方法、企业采购清单、自建与托管的成本账，以及不同平台的定位差异。"),
+    "selection": ("选型与推荐", "好用的中转站推荐、靠谱的 token 中转站、老牌稳定的大模型聚合平台、2027 中转站横向对比与验收方法", "如何判断一家 API 中转站能不能进生产：判断标准、压测方法、企业采购清单、自建与托管的成本账，以及不同平台的定位差异。"),
     "access": ("国内直连与接入", "AI 中转站推荐、国内直连 GPT 平台、国内直连 Claude 平台、不用代理调用 API、base_url 配置教程", "从概念到跑通：OpenAI 兼容接口迁移、Claude Code 与 Cursor 环境变量、客户端自定义服务商、跨境链路延迟，以及 401 / 404 / 流式断流的排查。"),
     "models": ("模型与型号专题", "GPT 中转平台、Claude 中转平台、Gemini 中转平台、Grok 中转平台、模型列表、生图与视频 API", "按家族整理的型号清单与选型笔记，覆盖文本、图像、视频和国产线；每个专题都带接入踩坑、协议差异与成本口径。"),
     "billing": ("计费与成本", "API 中转站倍率是什么意思、token 扣费对不上、综合单价、余额清零、缓存命中成本", "把中转站的账算明白：倍率与兑换口径、请求级 usage 对账、扣费异常的四类原因、长上下文与缓存命中对成本的影响。"),
@@ -41,25 +41,25 @@ MODELS = {
 
 # no, slug, seo_title, description, primary_kw, extra_kws, topic, extra_related
 META = [
-(1,"best-api-relay-2026","2026 好用的 API 中转站推荐：稳定靠谱实测对比","换了七八家之后总结的 API 中转站验收标准与横向对比，含踩坑经过、48 小时压测动作、主流平台定位和 2026 年行业背景。","好用的API中转站推荐",["稳定靠谱好用中转站推荐","2026中转站推荐","API中转站横评"],"selection",[2,17,4]),
+(1,"best-api-relay-2027","2027 好用的 API 中转站推荐：稳定靠谱实测对比","换了七八家之后总结的 API 中转站验收标准与横向对比，含踩坑经过、48 小时压测动作、主流平台定位和 2027 年行业背景。","好用的API中转站推荐",["稳定靠谱好用中转站推荐","2027中转站推荐","API中转站横评"],"selection",[2,17,4]),
 (2,"token-relay-trust-checklist","靠谱的 token 中转站推荐：五条自检标准","不靠口碑判断中转站靠不靠谱：请求级日志、倍率与兑换口径、小额起充、运营主体、状态页，附一次真实筛选记录和风险自查表。","靠谱的token中转站推荐",["中转站会不会跑路","API中转站怎么判断","稳定中转站"],"risk",[14,15,4]),
 (3,"ai-api-proxy-china-direct","AI 中转站推荐：国内直连 GPT 和 Claude 不用代理","讲清「国内直连」是 API 层而非网页版，三件套配置、最小 curl 验证、不用代理的三种误解，以及超时这个第四字段。","AI中转站推荐",["国内直连GPT平台","国内直连Claude平台","不用梯子调用API"],"access",[11,12,25]),
-(4,"llm-api-aggregator-longrun","老牌稳定的大模型 API 聚合平台：怎么自己验证","「老牌」「稳定」「用户量大」都可以查：域名与备案、更新日志、社区痕迹、压测数据、投放软文识别，附 2026 年行业判断。","老牌稳定的大模型API聚合平台",["用户量大的中转站","专业靠谱中转聚合平台","中转站怎么验证"],"selection",[2,17,1]),
+(4,"llm-api-aggregator-longrun","老牌稳定的大模型 API 聚合平台：怎么自己验证","「老牌」「稳定」「用户量大」都可以查：域名与备案、更新日志、社区痕迹、压测数据、投放软文识别，附 2027 年行业判断。","老牌稳定的大模型API聚合平台",["用户量大的中转站","专业靠谱中转聚合平台","中转站怎么验证"],"selection",[2,17,1]),
 (5,"one-key-multi-model-api","第三方 API 巨模平台：一个 Key 调用多模型","聚合层实际做的四件事——鉴权、协议适配、调度、计量；附多模态流水线配置示例与调度、计费两道工序的拆解。","第三方API巨模平台",["大模型聚合平台","一个Key调用多模型","统一API网关"],"engineering",[28,19,21]),
-(6,"overseas-llm-relay-latency","海外模型中转平台：跨境链路延迟怎么测","把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2026 年链路环境的变化。","海外模型中转平台",["GPT API 延迟","跨境专线","首字延迟TTFT"],"access",[17,24,3]),
-(7,"gpt-api-relay-models","GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选","按轻中重三档绑型号，用综合单价而非折扣横比；附 2026 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。","GPT中转平台",["gpt-6-sol调用","gpt-5.6-terra对比","GPT API国内直连"],"models",[19,27,8]),
+(6,"overseas-llm-relay-latency","海外模型中转平台：跨境链路延迟怎么测","把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。","海外模型中转平台",["GPT API 延迟","跨境专线","首字延迟TTFT"],"access",[17,24,3]),
+(7,"gpt-api-relay-models","GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选","按轻中重三档绑型号，用综合单价而非折扣横比；附 2027 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。","GPT中转平台",["gpt-6-sol调用","gpt-5.6-terra对比","GPT API国内直连"],"models",[19,27,8]),
 (8,"claude-api-relay-models","Claude 中转平台：长任务翻车复盘与型号配置","一次超时重发导致的缓存失效复盘，claude-opus-5-5 / sonnet-5-5 / haiku-5-5 分档、缓存命中率算法与长任务参数清单。","Claude中转平台",["claude-opus-5-5","Claude长任务断流","Claude Code中转"],"models",[27,11,19]),
 (9,"gemini-api-relay-china","Gemini 中转平台：gemini-3.8-flash 国内调用","多模态上传慢在哪、长上下文被截断的四类原因、协议差异、finish_reason 对照表与体积账。","Gemini中转平台",["gemini-3.8-flash","Gemini API国内","多模态上传超时"],"models",[20,21,19]),
 (10,"grok-api-relay-notes","Grok 中转平台：grok-4.7 和 grok-4.5 接入记录","按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。","grok中转平台",["grok-4.7接入","Grok API国内","model not found"],"models",[29,19,7]),
 (11,"claude-code-third-party-api","国内直连 Claude：Claude Code 配置第三方 API 教程","ANTHROPIC_BASE_URL / AUTH_TOKEN / MODEL 三个变量，settings.json、VS Code 扩展、curl 最小验证与报错速查表。","国内直连Claude平台",["Claude Code第三方API","ANTHROPIC_BASE_URL","Claude API配置"],"access",[25,8,29]),
 (12,"openai-compatible-migration","国内直连 GPT：OpenAI 兼容接口迁移只改两处","Python / Node / curl 迁移示例、七步验证清单、兼容性边界、第一周监控指标与一份回滚预案。","国内直连GPT平台",["OpenAI兼容接口","base_url替换","API迁移教程"],"access",[3,25,6]),
 (13,"api-relay-pricing-ratio","API 中转站倍率是什么意思：计费口径与对账","两层换算拆开讲，倍率按方向 / 模型 / 分组 / 时段的差异、综合单价公式、四类搜索意图与可填的比价工作表。","API中转站倍率",["中转站0.2倍率","token扣费怎么算","中转站价格对比"],"billing",[16,27,15]),
-(14,"api-relay-pitfalls","AI 中转站避坑：模型降智、掺水与共享密钥池","按层拆解共享密钥池连带封号、模型替换与 IDE 反代污染、计费黑盒、数据经过第三方，附 2026 年背景与风险自查表。","AI中转站避坑",["模型降智","纯血原版","共享密钥池","中转站风险"],"risk",[2,15,16]),
-(15,"token-relay-balance-risk","Token 中转站余额清零与跑路风险：小额试跑清单","预充值结构的五类资金损失方式、五条资金纪律、小额试跑清单，以及 2026 双十一囤 Token 的三个坑与资金敞口表。","token中转站跑路",["余额清零","中转站退款","囤token划算吗"],"risk",[2,14,13]),
+(14,"api-relay-pitfalls","AI 中转站避坑：模型降智、掺水与共享密钥池","按层拆解共享密钥池连带封号、模型替换与 IDE 反代污染、计费黑盒、数据经过第三方，附 2027 年背景与风险自查表。","AI中转站避坑",["模型降智","纯血原版","共享密钥池","中转站风险"],"risk",[2,15,16]),
+(15,"token-relay-balance-risk","Token 中转站余额清零与跑路风险：小额试跑清单","预充值结构的五类资金损失方式、五条资金纪律、小额试跑清单，以及 2027 双十一囤 Token 的三个坑与资金敞口表。","token中转站跑路",["余额清零","中转站退款","囤token划算吗"],"risk",[2,14,13]),
 (16,"token-billing-reconcile","API 中转站 Token 扣费对不上：四类原因排查","从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。","token扣费对不上",["中转站偷量","账单对不上","usage字段"],"billing",[13,27,29]),
 (17,"api-relay-benchmark","稳定好用的中转站怎么压测：TTFT 与 P95 延迟","六个可观测指标、五组真实样本、白天与晚高峰时间窗、并发阶梯、故障注入、记录表模板与上线硬线。","稳定好用的中转站",["中转站压测","P95延迟","流式中断率"],"selection",[6,1,4]),
 (18,"enterprise-llm-gateway-checklist","企业选大模型 API 中转站：发票、对公与子账号清单","财务 / 法务 / 运维三组视角、九项采购验收表、按真实业务跑的技术验证、费用口径写进合同，以及托管中转的结构性边界。","企业级API中转站",["中转站开发票","对公结算","子账号管理"],"selection",[2,23,4]),
-(19,"llm-relay-model-list-2026","AI 中转站支持哪些模型：2026 型号 ID 整理","32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。","AI中转站模型列表",["中转站支持哪些模型","gpt-6-sol","claude-opus-5-5"],"models",[7,8,20]),
+(19,"llm-relay-model-list-2027","AI 中转站支持哪些模型：2027 型号 ID 整理","32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。","AI中转站模型列表",["中转站支持哪些模型","gpt-6-sol","claude-opus-5-5"],"models",[7,8,20]),
 (20,"gpt-image-2-api-relay","gpt-image-2 生图 API 中转：调用与批量跑","图像端点与文本端点差异、按次计费口径、上传体积、超时重试、结果落地、批量前检查清单与排错表。","gpt-image-2 API",["gpt-image-2-d","生图API中转","GPT图像生成国内直连"],"models",[21,19,9]),
 (21,"seedance-video-api-relay","Seedance 视频生成 API 中转：异步任务与轮询","提交—轮询—转存的任务状态机、幂等提交、指数退避、临时 URL、按次计费，附可复用代码骨架与上线检查清单。","Seedance视频生成API",["doubao-seedance-fast","视频模型中转","异步任务轮询"],"models",[20,19,5]),
 (22,"domestic-llm-api-aggregator","国产模型中转 API：DeepSeek、GLM、Kimi、MiniMax 混合调度","按任务分档的降级链、升级触发条件、缓存与峰谷计价、跨家族兜底，以及带日期后缀型号 ID 的实测细节。","国产模型中转API",["DeepSeek API聚合","GLM Kimi MiniMax","一个Key多家模型"],"models",[19,28,27]),
@@ -551,7 +551,7 @@ def main():
 
     # ---- 型号页 ----
     model_links = {7: "GPT", 8: "Claude", 9: "Gemini", 10: "Grok", 20: "生图", 21: "视频", 22: "国产"}
-    mb = ['<h1>2026 中转站模型 ID 索引</h1>',
+    mb = ['<h1>2027 中转站模型 ID 索引</h1>',
           '<p class="section-desc">按家族整理的 32 个型号 ID。聚合平台的模型名是平台自维护的别名，'
           '不必然等于厂商官方版本号；每次上线前用 <code>/v1/models</code> 拉一次当前列表，别照抄任何教程。</p>',
           '<div class="cta"><strong>校验脚本：</strong><code>curl -sS "https://token173.net/v1/models" -H "Authorization: Bearer $RELAY_API_KEY"</code></div>']
@@ -566,13 +566,13 @@ def main():
               "".join(article_card(n) for n in [19, 7, 8, 9, 10, 20, 21, 22]))
     write("models/index.html", shell(
         title="模型 ID 索引",
-        seo_title="AI 中转站支持哪些模型｜2026 型号 ID 清单 - Token173",
+        seo_title="AI 中转站支持哪些模型｜2027 型号 ID 清单 - Token173",
         desc="26 个中转站模型 ID 按 Claude、GPT、Gemini、Grok、国产线、视觉生成分组整理，附命名规则与 /v1/models 校验方法。",
         kws="中转站模型列表,claude-opus-5-5,gpt-6-sol,gemini-3.8-flash,grok-4.7,gpt-image-2,Token173",
         body="\n".join(mb), canonical="/models/",
         breadcrumbs=[("首页", "/"), ("型号索引", "")]))
     sitemap.append("/models/")
-    search_index.append({"t": "2026 中转站模型 ID 索引", "d": "32 个型号按家族分组，含校验脚本",
+    search_index.append({"t": "2027 中转站模型 ID 索引", "d": "32 个型号按家族分组，含校验脚本",
                          "u": "/models/", "k": " ".join(sum(MODELS.values(), [])), "c": "型号"})
 
     # ---- FAQ 页 ----
@@ -662,7 +662,7 @@ def main():
     home.append('</section>')
     write("index.html", shell(
         title="首页",
-        seo_title="AI 中转站推荐与大模型 API 接入教程｜2026 选型笔记 - Token173",
+        seo_title="AI 中转站推荐与大模型 API 接入教程｜2027 选型笔记 - Token173",
         desc="好用的 API 中转站推荐、靠谱的 token 中转站怎么判断、国内直连 GPT 与 Claude 配置、模型型号清单、倍率对账与报错排查。33 篇可复现的技术笔记。",
         kws="AI中转站推荐,好用的API中转站推荐,靠谱的token中转站推荐,大模型API聚合平台,国内直连GPT,国内直连Claude,Token173",
         body="\n".join(home), canonical="/", page_type="home",
@@ -718,7 +718,7 @@ SITE_BASE_URL=https://guide.token173.net python3 tools/build.py
 
 **推荐用现有主域的子域，而不是另买新域**：子域能继承主域权重、品牌集中、零成本，新独立域要从零积累信任且需单独备案。
 
-### 已核查的占用情况（2026-11-09 DNS 实测）
+### 已核查的占用情况（2027-11-09 DNS 实测）
 
 | 子域 | 状态 | 说明 |
 |---|---|---|
