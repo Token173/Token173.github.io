@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Claude Code 和 Cursor 接中转 API：一套配置管住所有编程工具", "description": "Anthropic 与 OpenAI 兼容两种协议入口、settings.json、VS Code 扩展、cc-switch 本地路由、报错速查与长任务参数。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "Claude Code中转API, Cursor自定义模型, AI编程中转站, ANTHROPIC_BASE_URL", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/coding-tools-api-relay/"}, "articleSection": "国内直连与接入"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "国内直连与接入", "item": "https://token173.github.io/topics/access/"}, {"@type": "ListItem", "position": 3, "name": "Claude Code 和 Cursor 接中转 API：一套配置管住所有编程工具", "item": "https://token173.github.io/articles/coding-tools-api-relay/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
-<body>
+<body class="article">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>Claude Code 和 Cursor 接中转 API：一套配置管住所有编程工具</h1>
-<div class="meta-line"><span class="tag">access</span><span>2027-11-09</span><span class="dot">·</span><span>Claude Code中转API</span></div>
+<div class="meta-line"><span class="tag">国内直连与接入</span><span>2027-11-09</span><span class="dot">·</span><span>Claude Code中转API</span></div>
 <p>麻烦不在接口本身，在工具太杂。Claude Code 说 Anthropic 协议，Cursor 说 OpenAI 兼容，Codex CLI 又是自己的一套配置文件，Cherry Studio、Cline、TRAE 各有各的填写入口。每个工具里塞一把 Key，换平台时挨个改，还容易漏。</p>
 <h2 id="sec-1">先分清两种协议入口</h2>
 <div class="table-wrap"><table><thead><tr><th>工具类型</th><th>用什么协议</th><th>关键变量 / 字段</th></tr></thead><tbody><tr><td>Claude Code CLI</td><td>Anthropic Messages</td><td><code>ANTHROPIC_BASE_URL</code>、<code>ANTHROPIC_AUTH_TOKEN</code>、<code>ANTHROPIC_MODEL</code></td></tr><tr><td>Claude Code VS Code 扩展</td><td>同上，但读扩展设置</td><td><code>claudeCode.environmentVariables</code></td></tr><tr><td>OpenAI 兼容工具（Cursor / Cline / Cherry Studio / Chatbox）</td><td>Chat Completions</td><td><code>OPENAI_BASE_URL</code> 或界面里的 Base URL</td></tr><tr><td>Codex CLI</td><td>可配 chat completions</td><td><code>~/.codex/config.toml</code>、<code>auth.json</code></td></tr></tbody></table></div>

@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "第三方 API 巨模平台：一个 Key 调多家模型，省下来的到底是什么", "description": "聚合层实际做的四件事——鉴权、协议适配、调度、计量；附多模态流水线配置示例与调度、计费两道工序的拆解。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "第三方API巨模平台, 大模型聚合平台, 一个Key调用多模型, 统一API网关", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/one-key-multi-model-api/"}, "articleSection": "工程实践"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "工程实践", "item": "https://token173.github.io/topics/engineering/"}, {"@type": "ListItem", "position": 3, "name": "第三方 API 巨模平台：一个 Key 调多家模型，省下来的到底是什么", "item": "https://token173.github.io/articles/one-key-multi-model-api/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
-<body>
+<body class="article">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>第三方 API 巨模平台：一个 Key 调多家模型，省下来的到底是什么</h1>
-<div class="meta-line"><span class="tag">engineering</span><span>2027-11-09</span><span class="dot">·</span><span>第三方API巨模平台</span></div>
+<div class="meta-line"><span class="tag">工程实践</span><span>2027-11-09</span><span class="dot">·</span><span>第三方API巨模平台</span></div>
 <p>自己接过三家以上模型厂商的接口，就会明白「一个 Key」不是营销话术，是实打实少写一堆代码。</p>
 <h2 id="sec-1">没有聚合层的时候是什么样</h2>
 <p>一个不算复杂的项目：客服问答用便宜模型做意图分类，复杂工单交给强推理模型，商品图交给生图模型，短视频素材交给视频模型，偶尔还要用长上下文模型啃一份几十页的文档。</p>

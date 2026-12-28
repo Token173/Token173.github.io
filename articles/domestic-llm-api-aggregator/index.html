@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "国产模型 API 聚合：DeepSeek、GLM、Kimi、MiniMax 混着用，省钱在调度不在单价", "description": "按任务分档的降级链、升级触发条件、缓存与峰谷计价、跨家族兜底，以及带日期后缀型号 ID 的实测细节。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "国产模型中转API, DeepSeek API聚合, GLM Kimi MiniMax, 一个Key多家模型", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/domestic-llm-api-aggregator/"}, "articleSection": "模型与型号专题"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "模型与型号专题", "item": "https://token173.github.io/topics/models/"}, {"@type": "ListItem", "position": 3, "name": "国产模型 API 聚合：DeepSeek、GLM、Kimi、MiniMax 混着用，省钱在调度不在单价", "item": "https://token173.github.io/articles/domestic-llm-api-aggregator/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
-<body>
+<body class="article">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>国产模型 API 聚合：DeepSeek、GLM、Kimi、MiniMax 混着用，省钱在调度不在单价</h1>
-<div class="meta-line"><span class="tag">models</span><span>2027-11-09</span><span class="dot">·</span><span>国产模型中转API</span></div>
+<div class="meta-line"><span class="tag">模型与型号专题</span><span>2027-11-09</span><span class="dot">·</span><span>国产模型中转API</span></div>
 <p>国产线这两年有个明显变化：模型之间的能力差在缩小，价格和延迟的差反而拉开了。分类抽取这种活，用旗舰推理模型跑是纯浪费；反过来真要啃几十页材料，快速档的输出又不够用。所以现在更值得花时间的不是挨个比价，是设计一条降级链。</p>
 <h2 id="sec-1">一条能直接用的降级链</h2>
 <pre><code>请求进来

@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "国内直连 GPT：把现有项目迁到 OpenAI 兼容接口，实际改两行", "description": "Python / Node / curl 迁移示例、七步验证清单、兼容性边界、第一周监控指标与一份回滚预案。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "国内直连GPT平台, OpenAI兼容接口, base_url替换, API迁移教程", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/openai-compatible-migration/"}, "articleSection": "国内直连与接入"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "国内直连与接入", "item": "https://token173.github.io/topics/access/"}, {"@type": "ListItem", "position": 3, "name": "国内直连 GPT：把现有项目迁到 OpenAI 兼容接口，实际改两行", "item": "https://token173.github.io/articles/openai-compatible-migration/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
-<body>
+<body class="article">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>国内直连 GPT：把现有项目迁到 OpenAI 兼容接口，实际改两行</h1>
-<div class="meta-line"><span class="tag">access</span><span>2027-11-09</span><span class="dot">·</span><span>国内直连GPT平台</span></div>
+<div class="meta-line"><span class="tag">国内直连与接入</span><span>2027-11-09</span><span class="dot">·</span><span>国内直连GPT平台</span></div>
 <p>「零成本迁移」听着像广告，但 OpenAI 兼容这件事本身是真的做了减法：SDK 还是那个 SDK，请求体还是那个请求体，换的是请求发到哪儿、用哪把钥匙。</p>
 <h2 id="sec-1">迁移前先记下这三样</h2>
 <ul><li>当前项目里所有硬编码的 <code>api.openai.com</code></li><li>用到官方专属能力的地方（Responses API、Batch、Assistants、特定的 beta 头）</li><li>超时、重试、流式解析的封装位置</li></ul>

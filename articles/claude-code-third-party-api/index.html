@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "国内直连 Claude：把 Claude Code 指到第三方 API 的完整配置", "description": "ANTHROPIC_BASE_URL / AUTH_TOKEN / MODEL 三个变量，settings.json、VS Code 扩展、curl 最小验证与报错速查表。", "datePublished": "2027-11-09", "dateModified": "2027-11-09", "inLanguage": "zh-CN", "keywords": "国内直连Claude平台, Claude Code第三方API, ANTHROPIC_BASE_URL, Claude API配置", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/claude-code-third-party-api/"}, "articleSection": "国内直连与接入"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "国内直连与接入", "item": "https://token173.github.io/topics/access/"}, {"@type": "ListItem", "position": 3, "name": "国内直连 Claude：把 Claude Code 指到第三方 API 的完整配置", "item": "https://token173.github.io/articles/claude-code-third-party-api/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
-<body>
+<body class="article">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -45,7 +45,7 @@
 <main id="main" class="wrap"><div class="article-layout">
 <div class="article-body">
 <h1>国内直连 Claude：把 Claude Code 指到第三方 API 的完整配置</h1>
-<div class="meta-line"><span class="tag">access</span><span>2027-11-09</span><span class="dot">·</span><span>国内直连Claude平台</span></div>
+<div class="meta-line"><span class="tag">国内直连与接入</span><span>2027-11-09</span><span class="dot">·</span><span>国内直连Claude平台</span></div>
 <p>Claude Code 走的是 Anthropic 协议，不是 OpenAI 那套。很多聚合站只给一个 OpenAI 兼容地址，直接填进去会 401 或者干脆不认。这篇把配置和排错完整过一遍。</p>
 <h2 id="sec-1">三个变量就够了</h2>
 <p>CLI 版读环境变量。macOS / Linux 加到 <code>~/.zshrc</code> 或 <code>~/.bashrc</code>：</p>
