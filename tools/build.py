@@ -643,7 +643,7 @@ def main():
 <h2>接入示例</h2><pre><code>{code}</code></pre>
 <h2>提示词模板</h2>{templates}
 <h2>常见问题</h2>{faq_html}
-<h2>同系列型号</h2><div class="chips">{sib_html}</div>
+{cmp_html}<h2>同系列型号</h2><div class="chips">{sib_html}</div>
 <section class="related"><h2>延伸阅读</h2><div class="grid">{arts}</div></section>
 </div>
 <aside class="toc"><strong>本页目录</strong><a href="#answer">一句话答案</a><a href="#spec">规格与价格</a><a href="#faq">常见问题</a></aside>
@@ -652,6 +652,7 @@ def main():
                 role=esc(role), price=esc(price), ctx=esc(ctx), summary=esc(summary),
                 feats=feats_html, code=esc(code), templates=templates, faq_html=faq_html,
                 sib_html=sib_html, arts="".join(article_card(n) for n in arts),
+                cmp_html=("".join('<p class="section-desc">相关对比：%s</p>' % " · ".join('<a href="/compare/%s/">%s</a>' % (c["slug"], esc(c["title"])) for c in COMPARES if mid in c["models"])) if any(mid in c["models"] for c in COMPARES) else ""),
             )
             body = body.replace('<h2>常见问题</h2>', '<h2 id="faq">常见问题</h2>').replace('<h2>规格与价格</h2>', '<h2 id="spec">规格与价格</h2>').replace('<div class="answer">', '<div class="answer" id="answer">')
             art_ld = {"@context": "https://schema.org", "@type": "TechArticle",
