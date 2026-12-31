@@ -9,6 +9,7 @@ import html
 import shutil
 from pathlib import Path
 from datetime import date
+from seo_data import MODEL_META, COMPARES, PROMPTS
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = Path(os.environ.get("CONTENT_DIR", str(ROOT / "content")))
@@ -34,7 +35,7 @@ TOPICS = {
 MODELS = {
     "Claude 系": ["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-opus-4-8", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5", "claude-fable-5-1"],
     "GPT 系": ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.5", "gpt-5.4", "gpt-image-2", "gpt-image-2-d"],
-    "Gemini / Grok": ["gemini-3.8-flash", "grok-4.7", "grok-4.5"],
+    "Gemini / Grok": ["gemini-4-carbon", "gemini-4-argon", "gemini-3.8-flash", "grok-4.7", "grok-4.5"],
     "国产线": ["glm-5.3-flash", "deepseek-v4", "deepseek-v4-pro-0813", "deepseek-v4-flash-0731", "kimi-k3", "minimax-h3"],
     "视觉生成": ["doubao-seedance-2-0-fast-260128", "sd-2-5-480p"],
 }
@@ -235,7 +236,7 @@ def shell(*, title, seo_title, desc, kws, body, canonical, breadcrumbs, extra_he
     <div><strong>{brand}</strong> · {site_tagline}</div>
     <nav aria-label="页脚导航">
       <a href="/topics/">分类</a><a href="/models/">型号索引</a><a href="/faq/">常见问题</a>
-      <a href="/about/">关于本站</a><a href="/sitemap.xml">站点地图</a><a href="https://token173.net" target="_blank" rel="noopener">官网</a>
+      <a href="/about/">关于本站</a><a href="/sitemap.xml">站点地图</a><a href="/llms.txt">llms.txt</a><a href="https://token173.net" target="_blank" rel="noopener">官网</a>
     </nav>
     <p class="disclaimer">型号、价格与平台规则会调整，以各平台控制台当前公示为准；使用第三方接口服务请自行评估数据与资金风险。</p>
   </div>
@@ -419,6 +420,12 @@ tr:last-child td{border-bottom:0}
 .faq-item h3{margin:0 0 8px;font-size:17px}
 .faq-item p{margin:0;color:#3d4753;font-size:14.5px;line-height:1.8}
 .notfound{text-align:center;padding:100px 0}
+.answer{background:linear-gradient(135deg,#eef6ff,#f7fbff);border:1px solid #cfe0f7;border-radius:var(--radius);padding:18px 22px;margin:0 0 28px;font-size:15px;line-height:1.85}
+.answer strong{display:block;font-size:12px;letter-spacing:.12em;color:var(--brand-dark);margin-bottom:6px}
+.answer p{margin:0}
+.model-id{display:inline-block;font-family:var(--mono);font-size:.45em;font-weight:500;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-left:12px;vertical-align:middle}
+.chips a.chip{display:inline-block;background:var(--bg-soft);border:1px solid var(--line);color:var(--brand-dark);padding:7px 12px;font:13px var(--mono);border-radius:8px}
+.chips a.chip:hover{border-color:#9bb9e2;background:var(--brand-soft);text-decoration:none}
 @media(max-width:900px){
   .article-layout{grid-template-columns:1fr;gap:0}
   .toc{position:static;max-height:none;border-left:0;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px}
@@ -565,6 +572,186 @@ def main():
                              "k": " ".join([kw] + list(extras)), "c": TOPICS[topic][0]})
         sitemap.append(canonical)
 
+    # ---- 模型详情页 ----
+    model_articles = {
+        "claude-opus-5-6": [33, 8, 19], "claude-sonnet-5-6": [33, 8, 19],
+        "gpt-6.3-astra": [32, 31, 19], "gpt-6.2-astra": [31, 32, 19],
+        "gpt-6.2-sol": [31, 19, 7], "gpt-6.1-sol": [31, 19, 7], "gpt-6.1-terra": [31, 19, 7],
+        "gpt-image-2": [20, 19], "gpt-image-2-d": [20, 19],
+        "doubao-seedance-2-0-fast-260128": [21, 19], "sd-2-5-480p": [21, 19],
+    }
+    for gname, ids in MODELS.items():
+        for mid in ids:
+            meta = MODEL_META.get(mid)
+            if not meta:
+                continue
+            mname, group, role, price, ctx, released, summary, feats, pkind = meta
+            faq = [
+                (f"{mname} 的模型 ID 是什么？怎么调用？",
+                 f"在 Token173 里模型 ID 为 `{mid}`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。"),
+                (f"{mname} 的价格和上下文是多少？",
+                 f"价格口径：{price}；上下文：{ctx}。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。"),
+                (f"{mname} 适合什么任务？",
+                 f"{role}。{summary}"),
+                (f"{mname} 和同系列型号怎么选？",
+                 "按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。"),
+            ]
+            faq_html = "".join('<div class="faq-item"><h3>%s</h3><p>%s</p></div>' % (esc(q), inline(a)) for q, a in faq)
+            if pkind == "text":
+                code = ('curl https://token173.net/v1/chat/completions \\\n'
+                        '  -H "Authorization: Bearer sk-你的令牌" \\\n'
+                        '  -H "Content-Type: application/json" \\\n'
+                        "  -d '{\n"
+                        f'    "model": "{mid}",\n'
+                        '    "messages": [{"role": "user", "content": "你好，用三句话介绍你能做什么。"}]\n'
+                        "  }'")
+            elif pkind == "image":
+                code = ('curl https://token173.net/v1/images/generations \\\n'
+                        '  -H "Authorization: Bearer sk-你的令牌" \\\n'
+                        '  -H "Content-Type: application/json" \\\n'
+                        "  -d '{\n"
+                        f'    "model": "{mid}",\n'
+                        '    "prompt": "一款白色磨砂杯的电商主图，纯色背景，柔和棚拍光",\n'
+                        '    "size": "1024x1024"\n'
+                        "  }'\n"
+                        "# 图像/视频具体端点与参数以 Token173 控制台模型页为准")
+            else:
+                code = ('# 视频 / 图像生成按 Token173 控制台对应任务接口提交\n'
+                        '# 统一入口：https://token173.net/v1 ，使用同一个 API Key\n'
+                        f'# model 字段填写：{mid}')
+            feats_html = "".join("<li>%s</li>" % esc(x) for x in feats)
+            templates = "".join('<h3>%s</h3><pre><code>%s</code></pre>' % (esc(t), esc(tmpl)) for t, tmpl in PROMPTS[pkind])
+            siblings = [x for x in ids if x != mid][:5]
+            sib_html = "".join('<a class="chip" href="/models/%s/">%s</a>' % (x, esc(x)) for x in siblings)
+            arts = [n for n in model_articles.get(mid, [19, 7, 8]) if n in META_BY_NO]
+            body = """<div class="article-layout">
+<div class="article-body">
+<h1>{mname}<span class="model-id">{mid}</span></h1>
+<div class="meta-line"><span class="tag">{group}</span><span>发布：{released}</span><span class="dot">·</span><span>模型 ID：<code>{mid}</code></span></div>
+<div class="answer"><strong>一句话答案</strong><p>{mname} 的模型 ID 是 <code>{mid}</code>，{role}。价格：{price}；上下文：{ctx}；发布时间：{released}。接入地址：<code>https://token173.net/v1</code>（OpenAI 兼容，同一个 Key）。</p></div>
+<h2>模型定位</h2><p>{summary}</p>
+<h2>规格与价格</h2>
+<div class="table-wrap"><table><tbody>
+<tr><th>模型 ID</th><td><code>{mid}</code></td></tr>
+<tr><th>所属系列</th><td>{group}</td></tr>
+<tr><th>定位</th><td>{role}</td></tr>
+<tr><th>价格</th><td>{price}</td></tr>
+<tr><th>上下文</th><td>{ctx}</td></tr>
+<tr><th>发布时间</th><td>{released}</td></tr>
+</tbody></table></div>
+<h2>能力要点</h2><ul>{feats}</ul>
+<h2>接入示例</h2><pre><code>{code}</code></pre>
+<h2>提示词模板</h2>{templates}
+<h2>常见问题</h2>{faq_html}
+<h2>同系列型号</h2><div class="chips">{sib_html}</div>
+<section class="related"><h2>延伸阅读</h2><div class="grid">{arts}</div></section>
+</div>
+<aside class="toc"><strong>本页目录</strong><a href="#answer">一句话答案</a><a href="#spec">规格与价格</a><a href="#faq">常见问题</a></aside>
+</div>""".format(
+                mname=esc(mname), mid=esc(mid), group=esc(group), released=esc(released),
+                role=esc(role), price=esc(price), ctx=esc(ctx), summary=esc(summary),
+                feats=feats_html, code=esc(code), templates=templates, faq_html=faq_html,
+                sib_html=sib_html, arts="".join(article_card(n) for n in arts),
+            )
+            body = body.replace('<h2>常见问题</h2>', '<h2 id="faq">常见问题</h2>').replace('<h2>规格与价格</h2>', '<h2 id="spec">规格与价格</h2>').replace('<div class="answer">', '<div class="answer" id="answer">')
+            art_ld = {"@context": "https://schema.org", "@type": "TechArticle",
+                      "headline": "%s（%s）" % (mname, mid), "description": summary,
+                      "datePublished": released if released[:2] == "20" and "-" in released else TODAY,
+                      "dateModified": TODAY, "inLanguage": "zh-CN",
+                      "author": {"@type": "Organization", "name": BRAND},
+                      "publisher": {"@type": "Organization", "name": BRAND, "url": "https://" + DOMAIN + "/"},
+                      "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + "/models/" + mid + "/"},
+                      "articleSection": "模型说明"}
+            faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+            canonical = "/models/%s/" % mid
+            write("models/%s/index.html" % mid, shell(
+                title=mname, seo_title="%s（%s）价格、上下文与接入教程 - Token173" % (mname, mid),
+                desc="%s：%s 价格 %s，上下文 %s，%s 发布。附接入示例、提示词模板与常见问题。" % (mname, role, price, ctx, released),
+                kws="%s,%s,Token173,API中转" % (mname, mid), body=body, canonical=canonical,
+                page_type="article", breadcrumbs=[("首页", "/"), ("型号索引", "/models/"), (mname, "")],
+                extra_head=jsonld(art_ld) + jsonld(faq_ld)))
+            search_index.append({"t": "%s（%s）" % (mname, mid), "d": summary, "u": canonical,
+                                 "k": "%s %s %s" % (mname, mid, role), "c": "模型"})
+            sitemap.append(canonical)
+
+    # 模型页目录锚点（TOC 已在模板里链接，这里确保锚点存在）
+    # ---- 横向对比页 ----
+    def compare_card(c):
+        return ('<article class="card"><a class="card-title" href="/compare/{slug}/">{title}</a>'
+                '<p class="card-desc">{desc}</p><div class="card-meta"><span class="tag">横向对比</span>'
+                '<span class="kw">{a} / {b}</span></div></article>').format(
+            slug=c["slug"], title=esc(c["title"]), desc=esc(c["desc"][:96]),
+            a=esc(c["models"][0]), b=esc(c["models"][1]))
+
+    for c in COMPARES:
+        a_id, b_id = c["models"]
+        a_name = MODEL_META[a_id][0]; b_name = MODEL_META[b_id][0]
+        rows = "".join("<tr><th>%s</th><td>%s</td><td>%s</td></tr>" % (esc(k), inline(x), inline(y)) for k, x, y in c["rows"])
+        analysis = "".join("<li>%s</li>" % inline(x) for x in c["analysis"])
+        choose = "".join("<h3>%s</h3><p>%s</p>" % (esc(t), esc(d)) for t, d in c["choose"])
+        faq_html = "".join('<div class="faq-item"><h3>%s</h3><p>%s</p></div>' % (esc(q), inline(a)) for q, a in c["faq"])
+        faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+        code = ('curl https://token173.net/v1/chat/completions \\\n'
+                '  -H "Authorization: Bearer sk-你的令牌" \\\n'
+                '  -H "Content-Type: application/json" \\\n'
+                "  -d '{\n"
+                f'    "model": "{a_id}",\n'
+                '    "messages": [{"role": "user", "content": "用三句话总结这份需求。"}]\n'
+                "  }'\n"
+                f"# 换成 {b_id} 只需修改 model 字段，Key、base_url 与其余参数不变")
+        body = """<div class="article-layout">
+<div class="article-body">
+<h1>{title}</h1>
+<div class="meta-line"><span class="tag">横向对比</span><span>更新：{today}</span><span class="dot">·</span><span><a href="/models/{a_id}/">{a_id}</a> / <a href="/models/{b_id}/">{b_id}</a></span></div>
+<div class="answer"><strong>一句话答案</strong><p>{intro}</p></div>
+<h2>关键参数对照</h2><div class="table-wrap"><table><thead><tr><th>项目</th><th>{a_name}</th><th>{b_name}</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>跑分与成本口径</h2><ul>{analysis}</ul>
+<h2>怎么选</h2>{choose}
+<h2>同入口调用示例</h2><pre><code>{code}</code></pre>
+<h2>常见问题</h2>{faq_html}
+<section class="related"><h2>相关模型与文章</h2><div class="grid">{related}</div></section>
+</div>
+<aside class="toc"><strong>本页目录</strong><a href="/models/{a_id}/">{a_name}</a><a href="/models/{b_id}/">{b_name}</a><a href="/compare/">全部对比</a></aside>
+</div>""".format(
+            title=esc(c["title"]), today=TODAY, a_id=esc(a_id), b_id=esc(b_id),
+            intro=esc(c["intro"]), a_name=esc(a_name), b_name=esc(b_name),
+            rows=rows, analysis=analysis, choose=choose, code=esc(code), faq_html=faq_html,
+            related="".join(article_card(n) for n in [19, 7, 8, 32] if n in META_BY_NO),
+        )
+        body = body.replace('<h2>常见问题</h2>', '<h2 id="faq">常见问题</h2>')
+        art_ld = {"@context": "https://schema.org", "@type": "TechArticle",
+                  "headline": c["title"], "description": c["desc"],
+                  "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "zh-CN",
+                  "author": {"@type": "Organization", "name": BRAND},
+                  "publisher": {"@type": "Organization", "name": BRAND, "url": "https://" + DOMAIN + "/"},
+                  "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + "/compare/" + c["slug"] + "/"},
+                  "articleSection": "横向对比"}
+        canonical = "/compare/%s/" % c["slug"]
+        write("compare/%s/index.html" % c["slug"], shell(
+            title=c["title"], seo_title=c["seo_title"], desc=c["desc"],
+            kws="%s,%s,%s对比,Token173" % (a_name, b_name, "模型对比"), body=body,
+            canonical=canonical, page_type="article",
+            breadcrumbs=[("首页", "/"), ("横向对比", "/compare/"), (c["title"], "")],
+            extra_head=jsonld(art_ld) + jsonld(faq_ld)))
+        search_index.append({"t": c["title"], "d": c["desc"], "u": canonical,
+                             "k": "%s %s 对比" % (a_id, b_id), "c": "横向对比"})
+        sitemap.append(canonical)
+
+    # 横向对比汇总页
+    cmp_body = ('<h1>横向对比</h1><p class="section-desc">按站内已公布的参数、价格与评测口径整理的模型对比，数据以平台控制台当前公示为准。</p>'
+                '<div class="grid">%s</div>' % "".join(compare_card(c) for c in COMPARES))
+    write("compare/index.html", shell(
+        title="横向对比", seo_title="大模型横向对比｜GPT-6.3、Claude Opus 5.6、Sol 怎么选 - Token173",
+        desc="GPT-6.3 Astra vs Claude Opus 5.6、GPT-6.3 vs GPT-6.2 Astra、Claude Sonnet 5.6 vs Opus 5.6、GPT-6.1 Sol vs 6.2 Sol 的横向对比与选型建议。",
+        kws="模型对比,GPT-6.3 Astra,Claude Opus 5.6,GPT-6.2 Sol,Token173", body=cmp_body,
+        canonical="/compare/", page_type="website",
+        breadcrumbs=[("首页", "/"), ("横向对比", "")]))
+    sitemap.append("/compare/")
+    search_index.append({"t": "横向对比", "d": "四组主力模型的价格、评测与选型对比", "u": "/compare/",
+                         "k": "模型对比 横向对比", "c": "横向对比"})
+
     # ---- 分类页 ----
     for key, (name, kws, desc) in TOPICS.items():
         nos = [m[0] for m in META if m[6] == key]
@@ -602,12 +789,13 @@ def main():
     # ---- 型号页 ----
     model_links = {7: "GPT", 8: "Claude", 9: "Gemini", 10: "Grok", 20: "生图", 21: "视频", 22: "国产"}
     mb = ['<h1>2027 中转站模型 ID 索引</h1>',
-          '<p class="section-desc">按家族整理的 32 个型号 ID。聚合平台的模型名是平台自维护的别名，'
+          '<p class="section-desc">按家族整理的 34 个型号 ID。聚合平台的模型名是平台自维护的别名，'
           '不必然等于厂商官方版本号；每次上线前用 <code>/v1/models</code> 拉一次当前列表，别照抄任何教程。</p>',
-          '<div class="cta"><strong>校验脚本：</strong><code>curl -sS "https://token173.net/v1/models" -H "Authorization: Bearer $RELAY_API_KEY"</code></div>']
+          '<div class="cta"><strong>校验脚本：</strong><code>curl -sS "https://token173.net/v1/models" -H "Authorization: Bearer $RELAY_API_KEY"</code></div>',
+          '<p class="section-desc">横向对比：<a href="/compare/gpt-6-3-astra-vs-claude-opus-5-6/">GPT-6.3 Astra vs Claude Opus 5.6</a> · <a href="/compare/gpt-6-3-astra-vs-gpt-6-2-astra/">GPT-6.3 vs GPT-6.2 Astra</a> · <a href="/compare/claude-sonnet-5-6-vs-claude-opus-5-6/">Sonnet 5.6 vs Opus 5.6</a> · <a href="/compare/">全部对比</a>（点击下方型号 ID 可看详情页）</p>']
     for group, ids in MODELS.items():
         mb.append('<section class="model-group"><h2>%s</h2><div class="chips">%s</div>' % (
-            esc(group), "".join("<code>%s</code>" % esc(i) for i in ids)))
+            esc(group), "".join('<a class="chip" href="/models/%s/">%s</a>' % (esc(i), esc(i)) for i in ids)))
         mb.append('<p class="section-desc">相关专题：%s</p></section>' % " · ".join(
             '<a href="/articles/%s/">%s</a>' % (META_BY_NO[n][1], esc(t)) for n, t in
             [(19, "完整型号清单"), (7, "GPT 中转"), (8, "Claude 中转"), (9, "Gemini 中转"),
@@ -617,12 +805,12 @@ def main():
     write("models/index.html", shell(
         title="模型 ID 索引",
         seo_title="AI 中转站支持哪些模型｜2027 型号 ID 清单 - Token173",
-        desc="26 个中转站模型 ID 按 Claude、GPT、Gemini、Grok、国产线、视觉生成分组整理，附命名规则与 /v1/models 校验方法。",
+        desc="34 个中转站模型 ID 按 Claude、GPT、Gemini、Grok、国产线、视觉生成分组整理，附命名规则与 /v1/models 校验方法。",
         kws="中转站模型列表,claude-opus-5-5,gpt-6-sol,gemini-3.8-flash,grok-4.7,gpt-image-2,Token173",
         body="\n".join(mb), canonical="/models/",
         breadcrumbs=[("首页", "/"), ("型号索引", "")]))
     sitemap.append("/models/")
-    search_index.append({"t": "2027 中转站模型 ID 索引", "d": "32 个型号按家族分组，含校验脚本",
+    search_index.append({"t": "2027 中转站模型 ID 索引", "d": "34 个型号按家族分组，含校验脚本",
                          "u": "/models/", "k": " ".join(sum(MODELS.values(), [])), "c": "型号"})
 
     # ---- FAQ 页 ----
@@ -692,7 +880,7 @@ def main():
             '<span class="hero-eyebrow"><i></i>Token173 · API 中转笔记</span>',
             '<h1>大模型 API 中转、聚合与接入的选型笔记</h1>',
             '<p>好用的中转站怎么挑、国内直连 GPT 与 Claude 怎么配、倍率和账单怎么算、流式断流怎么查。33 篇按真实搜索意图组织的技术笔记，带可复现的命令、字段与记录表。</p>',
-            '<ul class="hero-stats"><li><b>33</b><span>技术笔记</span></li><li><b>6</b><span>主题分类</span></li><li><b>32</b><span>型号索引</span></li><li><b>10</b><span>高频 FAQ</span></li></ul>',
+            '<ul class="hero-stats"><li><b>33</b><span>技术笔记</span></li><li><b>6</b><span>主题分类</span></li><li><b>34</b><span>型号索引</span></li><li><b>10</b><span>高频 FAQ</span></li></ul>',
             '<div class="hero-kws">']
     for k in ["好用的API中转站推荐", "靠谱的token中转站推荐", "AI中转站推荐", "老牌稳定的大模型聚合平台",
               "第三方API巨模平台", "国内直连GPT平台", "国内直连Claude平台", "GPT中转平台",
@@ -709,6 +897,10 @@ def main():
     home += [article_card(n) for n in [3, 11, 12, 25, 26, 29]]
     home += ['</div></section>', '<section class="section"><div class="section-head"><h2>型号与计费</h2><a href="/models/">型号索引 →</a></div><div class="grid">']
     home += [article_card(n) for n in [19, 7, 8, 13, 16, 27]]
+    home += ['</div></section>', '<section class="section"><div class="section-head"><h2>横向对比</h2><a href="/compare/">全部对比 →</a></div><div class="grid">']
+    for c in COMPARES:
+        home.append('<article class="card"><a class="card-title" href="/compare/{slug}/">{title}</a><p class="card-desc">{desc}</p><div class="card-meta"><span class="tag">横向对比</span><span class="kw">{a} / {b}</span></div></article>'.format(
+            slug=c["slug"], title=esc(c["title"]), desc=esc(c["desc"][:96]), a=esc(c["models"][0]), b=esc(c["models"][1])))
     home += ['</div></section>', '<section class="section"><div class="section-head"><h2>全部 33 篇</h2></div><div class="grid">']
     home += [article_card(m[0], compact=True) for m in META]
     home.append('</section>')
@@ -729,6 +921,96 @@ def main():
              '<p><a href="/">回到首页</a> · <a href="/topics/">按分类浏览</a> · <a href="/sitemap.xml">站点地图</a></p></div>',
         canonical="/404.html", breadcrumbs=[("首页", "/"), ("404", "")]))
 
+    # ---- llms.txt / llms-full.txt / IndexNow 校验文件 ----
+    llms_lines = [
+        "# Token173 API 中转笔记",
+        "",
+        "> " + SITE_TAGLINE + "。覆盖 GPT / Claude / Gemini / Grok / 国产模型与生图、视频模型的中转接入、选型、计费口径与报错排查。",
+        "",
+        "站点: " + BASE + "/",
+        "文档: https://docs.token173.net",
+        "官网: https://token173.net",
+        "接口入口: https://token173.net/v1",
+        "",
+        "## 核心页面",
+        "- [首页](" + BASE + "/)",
+        "- [型号索引](" + BASE + "/models/)",
+        "- [横向对比](" + BASE + "/compare/)",
+        "- [全部分类](" + BASE + "/topics/)",
+        "- [常见问题](" + BASE + "/faq/)",
+        "- [关于本站](" + BASE + "/about/)",
+        "",
+        "## 模型",
+    ]
+    for gname, ids in MODELS.items():
+        llms_lines.append("### " + gname)
+        for mid in ids:
+            meta = MODEL_META.get(mid)
+            if not meta:
+                continue
+            mname, group, role, price, ctx, released, summary, feats, pkind = meta
+            llms_lines.append("- [%s](%s/models/%s/): 模型 ID `%s`，%s；发布 %s；上下文 %s；价格 %s。%s" % (
+                mname, BASE, mid, mid, role, released, ctx, price, summary))
+        llms_lines.append("")
+    llms_lines += ["## 横向对比"]
+    for c in COMPARES:
+        llms_lines.append("- [%s](%s/compare/%s/): %s" % (c["title"], BASE, c["slug"], c["desc"]))
+    llms_lines += ["", "## 全部文章"]
+    for no, slug, seo_title, desc, kw, extras, topic, extra_related in META:
+        llms_lines.append("- [%s](%s/articles/%s/): %s" % (seo_title, BASE, slug, desc))
+    llms_lines.append("")
+    write("llms.txt", "\n".join(llms_lines))
+
+    full = ["# Token173 API 中转笔记 · 完整模型与 FAQ 数据", "",
+            "> 模型规格、价格、常见问题与横向对比全文。价格与可用性以 Token173 控制台当前公示为准。", ""]
+    for gname, ids in MODELS.items():
+        full.append("## " + gname)
+        for mid in ids:
+            meta = MODEL_META.get(mid)
+            if not meta:
+                continue
+            mname, group, role, price, ctx, released, summary, feats, pkind = meta
+            full += ["", "### %s（`%s`）" % (mname, mid),
+                     "- 模型 ID: `%s`" % mid,
+                     "- 系列: %s" % group,
+                     "- 定位: %s" % role,
+                     "- 价格: %s" % price,
+                     "- 上下文: %s" % ctx,
+                     "- 发布时间: %s" % released,
+                     "- 页面: %s/models/%s/" % (BASE, mid),
+                     "- 简介: %s" % summary,
+                     "- 能力要点: " + "；".join(feats)]
+            faq = [
+                (f"{mname} 的模型 ID 是什么？怎么调用？",
+                 f"在 Token173 里模型 ID 为 `{mid}`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。"),
+                (f"{mname} 的价格和上下文是多少？",
+                 f"价格口径：{price}；上下文：{ctx}。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。"),
+                (f"{mname} 适合什么任务？", f"{role}。{summary}"),
+                (f"{mname} 和同系列型号怎么选？",
+                 "按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。"),
+            ]
+            full.append("")
+            for q, a in faq:
+                full.append("Q: " + q)
+                full.append("A: " + a)
+    full += ["", "## 横向对比"]
+    for c in COMPARES:
+        full += ["", "### " + c["title"], c["intro"], "", "| 项目 | %s | %s |" % (c["models"][0], c["models"][1]), "|---|---|---|"]
+        for k, x, y in c["rows"]:
+            full.append("| %s | %s | %s |" % (k, x.replace("`", ""), y.replace("`", "")))
+        full += ["", "#### 怎么选"]
+        for t, d in c["choose"]:
+            full.append("- " + t + "：" + d)
+        full += ["", "#### 常见问题"]
+        for q, a in c["faq"]:
+            full += ["Q: " + q, "A: " + a, ""]
+        full.append("页面: %s/compare/%s/" % (BASE, c["slug"]))
+    full.append("")
+    write("llms-full.txt", "\n".join(full))
+
+    INDEXNOW_KEY = "token1732027indexnowkey"
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
+
     # ---- sitemap / robots / 搜索索引 ----
     urls = sorted(set(sitemap), key=lambda u: (u.count("/"), u))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -748,7 +1030,9 @@ def main():
 
 - 站点地址：`%s/`
 - 内容源：`content/*.md`（33 篇）
-- 构建器：`tools/build.py`
+- 构建器：`tools/build.py`（33 篇文章 + 32 个模型详情页 + 4 篇横向对比 + 对比汇总页）
+- 机器可读：`/llms.txt`、`/llms-full.txt`、`/sitemap.xml`、`/assets/search-index.json`
+- 自动化：`scripts/indexnow.py` 与 `.github/workflows/indexnow.yml`（push 后向 IndexNow 提交变更 URL）
 
 ## 重新构建
 

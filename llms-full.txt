@@ -1,0 +1,811 @@
+# Token173 API 中转笔记 · 完整模型与 FAQ 数据
+
+> 模型规格、价格、常见问题与横向对比全文。价格与可用性以 Token173 控制台当前公示为准。
+
+## Claude 系
+
+### Claude Opus 5.6（`claude-opus-5-6`）
+- 模型 ID: `claude-opus-5-6`
+- 系列: Claude 系
+- 定位: Claude 新旗舰：长程 Agent 编码、专业知识工作、视觉与空间理解
+- 价格: 输入 $4 / 输出 $20（每百万 token；缓存读 $0.20）
+- 上下文: 1M / 最大输出 128K
+- 发布时间: 2027-12-21
+- 页面: https://token173.github.io/models/claude-opus-5-6/
+- 简介: Anthropic 2027-12-21 发布的旗舰模型，与 5.5 同价换代，适合架构决策、复杂重构与长链 Agent。
+- 能力要点: adaptive thinking 常开，关闭会报错，默认 effort 为 Medium；Batch 批处理 $2 / $10，Fast 快速档 $8 / $40；Terminal-Bench 4.1 官方口径 73.0%，FrontierCode 2.0 57.6%
+
+Q: Claude Opus 5.6 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-opus-5-6`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Opus 5.6 的价格和上下文是多少？
+A: 价格口径：输入 $4 / 输出 $20（每百万 token；缓存读 $0.20）；上下文：1M / 最大输出 128K。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Opus 5.6 适合什么任务？
+A: Claude 新旗舰：长程 Agent 编码、专业知识工作、视觉与空间理解。Anthropic 2027-12-21 发布的旗舰模型，与 5.5 同价换代，适合架构决策、复杂重构与长链 Agent。
+Q: Claude Opus 5.6 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Sonnet 5.6（`claude-sonnet-5-6`）
+- 模型 ID: `claude-sonnet-5-6`
+- 系列: Claude 系
+- 定位: Claude 日常主力：速度与智能的平衡
+- 价格: 输入 $2 / 输出 $10（每百万 token；缓存读 $0.10）
+- 上下文: 1M / 最大输出 128K
+- 发布时间: 2027-12-21
+- 页面: https://token173.github.io/models/claude-sonnet-5-6/
+- 简介: Anthropic 2027-12-21 发布的日常主力，与 5.5 同价，适合日常编码、单文件修改和常规分析。
+- 能力要点: 默认 effort 由 5.5 的 High 降为 Medium；Batch 批处理 $1 / $5；Terminal-Bench 4.1 官方口径 67.9%
+
+Q: Claude Sonnet 5.6 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-sonnet-5-6`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Sonnet 5.6 的价格和上下文是多少？
+A: 价格口径：输入 $2 / 输出 $10（每百万 token；缓存读 $0.10）；上下文：1M / 最大输出 128K。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Sonnet 5.6 适合什么任务？
+A: Claude 日常主力：速度与智能的平衡。Anthropic 2027-12-21 发布的日常主力，与 5.5 同价，适合日常编码、单文件修改和常规分析。
+Q: Claude Sonnet 5.6 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Opus 5.5（`claude-opus-5-5`）
+- 模型 ID: `claude-opus-5-5`
+- 系列: Claude 系
+- 定位: 上一代 Claude 旗舰，重任务与长程任务备选
+- 价格: 以 Token173 控制台当前公示为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-opus-5-5/
+- 简介: Claude Opus 上一代旗舰，仍适合作为重推理、架构决策与跨文件重构的备选。
+- 能力要点: 适合重型任务：架构、跨文件重构、疑难调试
+
+Q: Claude Opus 5.5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-opus-5-5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Opus 5.5 的价格和上下文是多少？
+A: 价格口径：以 Token173 控制台当前公示为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Opus 5.5 适合什么任务？
+A: 上一代 Claude 旗舰，重任务与长程任务备选。Claude Opus 上一代旗舰，仍适合作为重推理、架构决策与跨文件重构的备选。
+Q: Claude Opus 5.5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Opus 4.8（`claude-opus-4-8`）
+- 模型 ID: `claude-opus-4-8`
+- 系列: Claude 系
+- 定位: 较早一代 Claude Opus 版本
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-opus-4-8/
+- 简介: Claude Opus 4.8，适合存量项目兼容与对照测试。
+- 能力要点: 存量项目兼容与同族对照
+
+Q: Claude Opus 4.8 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-opus-4-8`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Opus 4.8 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Opus 4.8 适合什么任务？
+A: 较早一代 Claude Opus 版本。Claude Opus 4.8，适合存量项目兼容与对照测试。
+Q: Claude Opus 4.8 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Sonnet 5.5（`claude-sonnet-5-5`）
+- 模型 ID: `claude-sonnet-5-5`
+- 系列: Claude 系
+- 定位: Claude 日常主力上一代，性价比档
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-sonnet-5-5/
+- 简介: Claude Sonnet 5.5，适合日常编码、单文件修改与常规分析。
+- 能力要点: 日常编码与常规分析
+
+Q: Claude Sonnet 5.5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-sonnet-5-5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Sonnet 5.5 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Sonnet 5.5 适合什么任务？
+A: Claude 日常主力上一代，性价比档。Claude Sonnet 5.5，适合日常编码、单文件修改与常规分析。
+Q: Claude Sonnet 5.5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Haiku 5.5（`claude-haiku-5-5`）
+- 模型 ID: `claude-haiku-5-5`
+- 系列: Claude 系
+- 定位: 轻量高频：分类、抽取、路由与后台小任务
+- 价格: $0.10 / $0.50 起
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-haiku-5-5/
+- 简介: Claude Haiku 5.5，单价低，适合分类、抽取、路由和后台小请求。
+- 能力要点: 高频小任务与工具调用后台请求
+
+Q: Claude Haiku 5.5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-haiku-5-5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Haiku 5.5 的价格和上下文是多少？
+A: 价格口径：$0.10 / $0.50 起；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Haiku 5.5 适合什么任务？
+A: 轻量高频：分类、抽取、路由与后台小任务。Claude Haiku 5.5，单价低，适合分类、抽取、路由和后台小请求。
+Q: Claude Haiku 5.5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Fable 5（`claude-fable-5`）
+- 模型 ID: `claude-fable-5`
+- 系列: Claude 系
+- 定位: Claude Fable 系列推理模型
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-fable-5/
+- 简介: Claude Fable 5，适合作为 Claude 家族中的推理向选择。
+- 能力要点: 推理向模型，适合与 Opus 系列对照
+
+Q: Claude Fable 5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-fable-5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Fable 5 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Fable 5 适合什么任务？
+A: Claude Fable 系列推理模型。Claude Fable 5，适合作为 Claude 家族中的推理向选择。
+Q: Claude Fable 5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Claude Fable 5.1（`claude-fable-5-1`）
+- 模型 ID: `claude-fable-5-1`
+- 系列: Claude 系
+- 定位: Claude Fable 系列升级版本
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/claude-fable-5-1/
+- 简介: Claude Fable 5.1，Fable 5 的升级版本，适合推理与复杂任务。
+- 能力要点: 推理与复杂任务
+
+Q: Claude Fable 5.1 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `claude-fable-5-1`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Claude Fable 5.1 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Claude Fable 5.1 适合什么任务？
+A: Claude Fable 系列升级版本。Claude Fable 5.1，Fable 5 的升级版本，适合推理与复杂任务。
+Q: Claude Fable 5.1 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+## GPT 系
+
+### GPT-6.3 Astra（`gpt-6.3-astra`）
+- 模型 ID: `gpt-6.3-astra`
+- 系列: GPT 系
+- 定位: 新旗舰：原生音频、视频理解、最长 24 小时持续推理
+- 价格: 输入 $8 / 输出 $40（缓存输入 $0.40；长上下文超 272K 另计）
+- 上下文: 1.05M
+- 发布时间: 2027-12-11
+- 页面: https://token173.github.io/models/gpt-6.3-astra/
+- 简介: OpenAI 2027-12-11 发布的旗舰模型，6.2 Astra 的同价替换，新增原生音频输入、video_read 工具与持续推理。
+- 能力要点: 标准价不变，新增原生音频输入；video_read 视频理解工具，只输出文本；Responses API 持续推理最长 24 小时，开启时不要填 reasoning effort
+
+Q: GPT-6.3 Astra 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6.3-astra`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6.3 Astra 的价格和上下文是多少？
+A: 价格口径：输入 $8 / 输出 $40（缓存输入 $0.40；长上下文超 272K 另计）；上下文：1.05M。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6.3 Astra 适合什么任务？
+A: 新旗舰：原生音频、视频理解、最长 24 小时持续推理。OpenAI 2027-12-11 发布的旗舰模型，6.2 Astra 的同价替换，新增原生音频输入、video_read 工具与持续推理。
+Q: GPT-6.3 Astra 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6.2 Astra（`gpt-6.2-astra`）
+- 模型 ID: `gpt-6.2-astra`
+- 系列: GPT 系
+- 定位: 上一代旗舰：复杂专业工作、科研、工程设计与长链任务
+- 价格: 输入 $8 / 输出 $40（缓存输入 $0.40）
+- 上下文: 1.05M（输入超 272K 另计）
+- 发布时间: 2027-11-17
+- 页面: https://token173.github.io/models/gpt-6.2-astra/
+- 简介: OpenAI 2027-11-17 发布的旗舰，新项目优先用 6.3 Astra，存量项目可继续使用。
+- 能力要点: 长上下文输入超过 272K 进入更高费率；Ultrafast 档另有溢价
+
+Q: GPT-6.2 Astra 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6.2-astra`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6.2 Astra 的价格和上下文是多少？
+A: 价格口径：输入 $8 / 输出 $40（缓存输入 $0.40）；上下文：1.05M（输入超 272K 另计）。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6.2 Astra 适合什么任务？
+A: 上一代旗舰：复杂专业工作、科研、工程设计与长链任务。OpenAI 2027-11-17 发布的旗舰，新项目优先用 6.3 Astra，存量项目可继续使用。
+Q: GPT-6.2 Astra 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6.2 Sol（`gpt-6.2-sol`）
+- 模型 ID: `gpt-6.2-sol`
+- 系列: GPT 系
+- 定位: 日常主力（中档）：编码、多步业务流与 Agent 后台
+- 价格: 输入 $2 / 输出 $10（缓存输入 $0.10）
+- 上下文: 约 105 万 / 最大输出约 13 万
+- 发布时间: 2027-11-17
+- 页面: https://token173.github.io/models/gpt-6.2-sol/
+- 简介: OpenAI 2027-11-17 发布的中档主力，FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一。
+- 能力要点: 日常编码：函数级修改、单测、代码解释；多步业务流与结构化输出；Agent 后台请求与工具调用链
+
+Q: GPT-6.2 Sol 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6.2-sol`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6.2 Sol 的价格和上下文是多少？
+A: 价格口径：输入 $2 / 输出 $10（缓存输入 $0.10）；上下文：约 105 万 / 最大输出约 13 万。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6.2 Sol 适合什么任务？
+A: 日常主力（中档）：编码、多步业务流与 Agent 后台。OpenAI 2027-11-17 发布的中档主力，FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一。
+Q: GPT-6.2 Sol 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6.1 Sol（`gpt-6.1-sol`）
+- 模型 ID: `gpt-6.1-sol`
+- 系列: GPT 系
+- 定位: 上一代中档主力，中档价格覆盖日常任务
+- 价格: 输入 $2 / 输出 $10（缓存输入 $0.10）
+- 上下文: 约 105 万 / 最大输出约 13 万
+- 发布时间: 2027-09-29
+- 页面: https://token173.github.io/models/gpt-6.1-sol/
+- 简介: OpenAI 2027-09-29 发布的上一代近身旗舰，日常主力优先 gpt-6.2-sol。
+- 能力要点: DeepSWE v1.1 与 GPT-6 Astra 持平，成本约五分之一；Terminal-Bench Science 0.1 每任务 $5.47
+
+Q: GPT-6.1 Sol 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6.1-sol`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6.1 Sol 的价格和上下文是多少？
+A: 价格口径：输入 $2 / 输出 $10（缓存输入 $0.10）；上下文：约 105 万 / 最大输出约 13 万。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6.1 Sol 适合什么任务？
+A: 上一代中档主力，中档价格覆盖日常任务。OpenAI 2027-09-29 发布的上一代近身旗舰，日常主力优先 gpt-6.2-sol。
+Q: GPT-6.1 Sol 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6.1 Terra（`gpt-6.1-terra`）
+- 模型 ID: `gpt-6.1-terra`
+- 系列: GPT 系
+- 定位: 轻档：视觉理解、电脑操作、写作与批量任务
+- 价格: 输入 $1 / 输出 $5（缓存输入 $0.05）
+- 上下文: 约 105 万 / 最大输出约 13 万
+- 发布时间: 2027-10-26
+- 页面: https://token173.github.io/models/gpt-6.1-terra/
+- 简介: OpenAI 2027-10-26 发布的轻档模型，单价是 6.1 Sol 的一半，适合分类、抽取、格式化与批量流水线。
+- 能力要点: 速度比 GPT-6 Astra 与 6.1 Sol 快三倍以上；带图表单与截图理解、电脑操作执行层；复杂编程与长链推理建议交给 sol / astra
+
+Q: GPT-6.1 Terra 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6.1-terra`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6.1 Terra 的价格和上下文是多少？
+A: 价格口径：输入 $1 / 输出 $5（缓存输入 $0.05）；上下文：约 105 万 / 最大输出约 13 万。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6.1 Terra 适合什么任务？
+A: 轻档：视觉理解、电脑操作、写作与批量任务。OpenAI 2027-10-26 发布的轻档模型，单价是 6.1 Sol 的一半，适合分类、抽取、格式化与批量流水线。
+Q: GPT-6.1 Terra 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6 Sol（`gpt-6-sol`）
+- 模型 ID: `gpt-6-sol`
+- 系列: GPT 系
+- 定位: 较早一档 GPT-6 主力，常做同族对照
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-6-sol/
+- 简介: GPT-6 Sol，适合与 GPT-6.2 Sol / 6.1 Sol 做同族对照与存量兼容。
+- 能力要点: 存量项目与同族对照
+
+Q: GPT-6 Sol 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6-sol`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6 Sol 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6 Sol 适合什么任务？
+A: 较早一档 GPT-6 主力，常做同族对照。GPT-6 Sol，适合与 GPT-6.2 Sol / 6.1 Sol 做同族对照与存量兼容。
+Q: GPT-6 Sol 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-6 Astra（`gpt-6-astra`）
+- 模型 ID: `gpt-6-astra`
+- 系列: GPT 系
+- 定位: 第一代 GPT-6 旗舰：重推理、长文档分析
+- 价格: 输入 $10 / 输出 $50
+- 上下文: 以控制台为准
+- 发布时间: 2027-09-03
+- 页面: https://token173.github.io/models/gpt-6-astra/
+- 简介: GPT-6 第一代旗舰，适合重推理与长文档分析。
+- 能力要点: 重推理、长文档分析
+
+Q: GPT-6 Astra 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-6-astra`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-6 Astra 的价格和上下文是多少？
+A: 价格口径：输入 $10 / 输出 $50；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-6 Astra 适合什么任务？
+A: 第一代 GPT-6 旗舰：重推理、长文档分析。GPT-6 第一代旗舰，适合重推理与长文档分析。
+Q: GPT-6 Astra 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-5.6 Sol（`gpt-5.6-sol`）
+- 模型 ID: `gpt-5.6-sol`
+- 系列: GPT 系
+- 定位: 中高档日常任务
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-5.6-sol/
+- 简介: GPT-5.6 Sol，中高档日常任务与旧项目迁移备选。
+- 能力要点: 中高档日常任务
+
+Q: GPT-5.6 Sol 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-5.6-sol`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-5.6 Sol 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-5.6 Sol 适合什么任务？
+A: 中高档日常任务。GPT-5.6 Sol，中高档日常任务与旧项目迁移备选。
+Q: GPT-5.6 Sol 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-5.6 Terra（`gpt-5.6-terra`）
+- 模型 ID: `gpt-5.6-terra`
+- 系列: GPT 系
+- 定位: 轻中档：常规推理与工具编排
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-5.6-terra/
+- 简介: GPT-5.6 Terra，适合常规推理、工具编排和轻中档日常任务。
+- 能力要点: 常规推理与工具编排
+
+Q: GPT-5.6 Terra 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-5.6-terra`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-5.6 Terra 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-5.6 Terra 适合什么任务？
+A: 轻中档：常规推理与工具编排。GPT-5.6 Terra，适合常规推理、工具编排和轻中档日常任务。
+Q: GPT-5.6 Terra 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-5.5（`gpt-5.5`）
+- 模型 ID: `gpt-5.5`
+- 系列: GPT 系
+- 定位: 稳定档，老业务迁移时常用
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-5.5/
+- 简介: GPT-5.5，老业务迁移与稳定档任务常用型号。
+- 能力要点: 稳定档与旧项目兼容
+
+Q: GPT-5.5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-5.5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-5.5 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-5.5 适合什么任务？
+A: 稳定档，老业务迁移时常用。GPT-5.5，老业务迁移与稳定档任务常用型号。
+Q: GPT-5.5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### GPT-5.4（`gpt-5.4`）
+- 模型 ID: `gpt-5.4`
+- 系列: GPT 系
+- 定位: 较早版本，兼容旧项目
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-5.4/
+- 简介: GPT-5.4，适合旧项目兼容与对照。
+- 能力要点: 旧项目兼容
+
+Q: GPT-5.4 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-5.4`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GPT-5.4 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GPT-5.4 适合什么任务？
+A: 较早版本，兼容旧项目。GPT-5.4，适合旧项目兼容与对照。
+Q: GPT-5.4 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### gpt-image-2（`gpt-image-2`）
+- 模型 ID: `gpt-image-2`
+- 系列: GPT 系
+- 定位: OpenAI 图像模型 2.6 代，支持 Flare 与 Sunburst
+- 价格: 按次计费，以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-image-2/
+- 简介: OpenAI 这一代图像模型的统称，2.6 版拆为 Flare 和 Sunburst，新增透明背景、动态图和 SVG 矢量输出。
+- 能力要点: Flare 在低画质下最快约 6 秒；适合电商图、社媒配图、表情包等场景
+
+Q: gpt-image-2 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-image-2`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: gpt-image-2 的价格和上下文是多少？
+A: 价格口径：按次计费，以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: gpt-image-2 适合什么任务？
+A: OpenAI 图像模型 2.6 代，支持 Flare 与 Sunburst。OpenAI 这一代图像模型的统称，2.6 版拆为 Flare 和 Sunburst，新增透明背景、动态图和 SVG 矢量输出。
+Q: gpt-image-2 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### gpt-image-2-d（`gpt-image-2-d`）
+- 模型 ID: `gpt-image-2-d`
+- 系列: GPT 系
+- 定位: gpt-image-2 变体，按次计费
+- 价格: 按次计费，以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gpt-image-2-d/
+- 简介: gpt-image-2 的变体型号，ID 带后缀，容易手打错，请从 /v1/models 复制。
+- 能力要点: 适合批量生成与对照测试
+
+Q: gpt-image-2-d 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gpt-image-2-d`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: gpt-image-2-d 的价格和上下文是多少？
+A: 价格口径：按次计费，以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: gpt-image-2-d 适合什么任务？
+A: gpt-image-2 变体，按次计费。gpt-image-2 的变体型号，ID 带后缀，容易手打错，请从 /v1/models 复制。
+Q: gpt-image-2-d 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+## Gemini / Grok
+
+### Gemini 4 Carbon（`gemini-4-carbon`）
+- 模型 ID: `gemini-4-carbon`
+- 系列: Gemini / Grok
+- 定位: Gemini 4 旗舰档：长任务、根因定位、代码审计
+- 价格: 以 Token173 控制台当前公示为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gemini-4-carbon/
+- 简介: Gemini 4 代旗舰档，定位「最强一档」，适合长任务、根因定位与代码审计；单价相对高，建议只把硬任务放进来。
+- 能力要点: 旗舰档：长任务、根因定位、代码审计；OpenAI 兼容 /v1/chat/completions 与 Google 原生 /v1beta 双协议
+
+Q: Gemini 4 Carbon 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gemini-4-carbon`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Gemini 4 Carbon 的价格和上下文是多少？
+A: 价格口径：以 Token173 控制台当前公示为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Gemini 4 Carbon 适合什么任务？
+A: Gemini 4 旗舰档：长任务、根因定位、代码审计。Gemini 4 代旗舰档，定位「最强一档」，适合长任务、根因定位与代码审计；单价相对高，建议只把硬任务放进来。
+Q: Gemini 4 Carbon 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Gemini 4 Argon（`gemini-4-argon`）
+- 模型 ID: `gemini-4-argon`
+- 系列: Gemini / Grok
+- 定位: Gemini 4 日常开发主力，覆盖面广、成本更友好
+- 价格: 以 Token173 控制台当前公示为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gemini-4-argon/
+- 简介: Gemini 4 代上一档旗舰，定位日常开发主力，相比 gemini-4-carbon 成本更友好，适合作为 Gemini 4 系列的默认选择。
+- 能力要点: 日常开发主力，覆盖面广；OpenAI 兼容 /v1/chat/completions 与 Google 原生 /v1beta 双协议
+
+Q: Gemini 4 Argon 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gemini-4-argon`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Gemini 4 Argon 的价格和上下文是多少？
+A: 价格口径：以 Token173 控制台当前公示为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Gemini 4 Argon 适合什么任务？
+A: Gemini 4 日常开发主力，覆盖面广、成本更友好。Gemini 4 代上一档旗舰，定位日常开发主力，相比 gemini-4-carbon 成本更友好，适合作为 Gemini 4 系列的默认选择。
+Q: Gemini 4 Argon 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Gemini 3.8 Flash（`gemini-3.8-flash`）
+- 模型 ID: `gemini-3.8-flash`
+- 系列: Gemini / Grok
+- 定位: 高频、大批量、延迟敏感；长上下文与图片初筛
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/gemini-3.8-flash/
+- 简介: Gemini 3.8 Flash，适合文档分类、批量摘要、图片初筛等高频任务。
+- 能力要点: 高频、大批量、对延迟敏感
+
+Q: Gemini 3.8 Flash 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `gemini-3.8-flash`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Gemini 3.8 Flash 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Gemini 3.8 Flash 适合什么任务？
+A: 高频、大批量、延迟敏感；长上下文与图片初筛。Gemini 3.8 Flash，适合文档分类、批量摘要、图片初筛等高频任务。
+Q: Gemini 3.8 Flash 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Grok 4.7（`grok-4.7`）
+- 模型 ID: `grok-4.7`
+- 系列: Gemini / Grok
+- 定位: xAI Grok 4 系列较高版本
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/grok-4.7/
+- 简介: xAI Grok 4.7，走 OpenAI 兼容格式，可与 GPT、Claude、Gemini 共用一个 Key 调用。
+- 能力要点: OpenAI 兼容 /v1/chat/completions；流式响应需处理空 chunk 与 [DONE]
+
+Q: Grok 4.7 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `grok-4.7`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Grok 4.7 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Grok 4.7 适合什么任务？
+A: xAI Grok 4 系列较高版本。xAI Grok 4.7，走 OpenAI 兼容格式，可与 GPT、Claude、Gemini 共用一个 Key 调用。
+Q: Grok 4.7 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Grok 4.5（`grok-4.5`）
+- 模型 ID: `grok-4.5`
+- 系列: Gemini / Grok
+- 定位: 较早版本，成本敏感时可做 A/B 对照
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/grok-4.5/
+- 简介: xAI Grok 4.5，上一代版本，适合成本敏感场景下的 A/B 对照。
+- 能力要点: 上一代对照
+
+Q: Grok 4.5 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `grok-4.5`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Grok 4.5 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Grok 4.5 适合什么任务？
+A: 较早版本，成本敏感时可做 A/B 对照。xAI Grok 4.5，上一代版本，适合成本敏感场景下的 A/B 对照。
+Q: Grok 4.5 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+## 国产线
+
+### GLM-5.3 Flash（`glm-5.3-flash`）
+- 模型 ID: `glm-5.3-flash`
+- 系列: 国产线
+- 定位: 轻档主力：分类、抽取、格式化
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/glm-5.3-flash/
+- 简介: GLM-5.3 Flash，适合分类、抽取、格式化等轻档任务。
+- 能力要点: 轻档压缩、摘要、格式化
+
+Q: GLM-5.3 Flash 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `glm-5.3-flash`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: GLM-5.3 Flash 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: GLM-5.3 Flash 适合什么任务？
+A: 轻档主力：分类、抽取、格式化。GLM-5.3 Flash，适合分类、抽取、格式化等轻档任务。
+Q: GLM-5.3 Flash 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### DeepSeek V4（`deepseek-v4`）
+- 模型 ID: `deepseek-v4`
+- 系列: 国产线
+- 定位: 常规推理与编码
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/deepseek-v4/
+- 简介: DeepSeek V4，适合常规推理、编码与中文任务。
+- 能力要点: 常规推理与编码
+
+Q: DeepSeek V4 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `deepseek-v4`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: DeepSeek V4 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: DeepSeek V4 适合什么任务？
+A: 常规推理与编码。DeepSeek V4，适合常规推理、编码与中文任务。
+Q: DeepSeek V4 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### DeepSeek V4 Pro 0813（`deepseek-v4-pro-0813`）
+- 模型 ID: `deepseek-v4-pro-0813`
+- 系列: 国产线
+- 定位: DeepSeek 加强档（带日期后缀）
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/deepseek-v4-pro-0813/
+- 简介: DeepSeek V4 加强档，ID 带日期后缀，务必从 /v1/models 复制。
+- 能力要点: 加强档，型号 ID 带日期后缀
+
+Q: DeepSeek V4 Pro 0813 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `deepseek-v4-pro-0813`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: DeepSeek V4 Pro 0813 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: DeepSeek V4 Pro 0813 适合什么任务？
+A: DeepSeek 加强档（带日期后缀）。DeepSeek V4 加强档，ID 带日期后缀，务必从 /v1/models 复制。
+Q: DeepSeek V4 Pro 0813 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### DeepSeek V4 Flash 0731（`deepseek-v4-flash-0731`）
+- 模型 ID: `deepseek-v4-flash-0731`
+- 系列: 国产线
+- 定位: DeepSeek 轻量档（带日期后缀）
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/deepseek-v4-flash-0731/
+- 简介: DeepSeek V4 轻量档，ID 带日期后缀，适合批量与轻档任务。
+- 能力要点: 轻量档，型号 ID 带日期后缀
+
+Q: DeepSeek V4 Flash 0731 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `deepseek-v4-flash-0731`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: DeepSeek V4 Flash 0731 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: DeepSeek V4 Flash 0731 适合什么任务？
+A: DeepSeek 轻量档（带日期后缀）。DeepSeek V4 轻量档，ID 带日期后缀，适合批量与轻档任务。
+Q: DeepSeek V4 Flash 0731 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### Kimi K3（`kimi-k3`）
+- 模型 ID: `kimi-k3`
+- 系列: 国产线
+- 定位: 长上下文与材料整理
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/kimi-k3/
+- 简介: Kimi K3，适合长上下文、长材料整理和重型规划任务。
+- 能力要点: 长上下文与材料整理
+
+Q: Kimi K3 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `kimi-k3`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Kimi K3 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Kimi K3 适合什么任务？
+A: 长上下文与材料整理。Kimi K3，适合长上下文、长材料整理和重型规划任务。
+Q: Kimi K3 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### MiniMax H3（`minimax-h3`）
+- 模型 ID: `minimax-h3`
+- 系列: 国产线
+- 定位: 长文本与多模态备选
+- 价格: 以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/minimax-h3/
+- 简介: MiniMax H3，适合长文本与多模态任务备选。
+- 能力要点: 长文本与多模态备选
+
+Q: MiniMax H3 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `minimax-h3`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: MiniMax H3 的价格和上下文是多少？
+A: 价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: MiniMax H3 适合什么任务？
+A: 长文本与多模态备选。MiniMax H3，适合长文本与多模态任务备选。
+Q: MiniMax H3 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+## 视觉生成
+
+### Doubao Seedance 2.0 Fast（`doubao-seedance-2-0-fast-260128`）
+- 模型 ID: `doubao-seedance-2-0-fast-260128`
+- 系列: 视觉生成
+- 定位: Seedance 视频生成快速档
+- 价格: 按次计费，以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/doubao-seedance-2-0-fast-260128/
+- 简介: 豆包 Seedance 2.0 视频生成快速档，适合异步任务与批量视频生成。
+- 能力要点: 提交—轮询—转存的任务状态机；ID 中的 260128 为版本日期后缀，勿手打
+
+Q: Doubao Seedance 2.0 Fast 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `doubao-seedance-2-0-fast-260128`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: Doubao Seedance 2.0 Fast 的价格和上下文是多少？
+A: 价格口径：按次计费，以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: Doubao Seedance 2.0 Fast 适合什么任务？
+A: Seedance 视频生成快速档。豆包 Seedance 2.0 视频生成快速档，适合异步任务与批量视频生成。
+Q: Doubao Seedance 2.0 Fast 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+### SD 2.5 480p（`sd-2-5-480p`）
+- 模型 ID: `sd-2-5-480p`
+- 系列: 视觉生成
+- 定位: 480p 档视频 / 图像任务
+- 价格: 按次计费，以控制台为准
+- 上下文: 以控制台为准
+- 发布时间: 以官方公布为准
+- 页面: https://token173.github.io/models/sd-2-5-480p/
+- 简介: SD 2.5 480p，ID 里的 480p 即档位信息，换到 720p / 1080p 是另一档价格。
+- 能力要点: 480p 档位，适合成本敏感的批量生成
+
+Q: SD 2.5 480p 的模型 ID 是什么？怎么调用？
+A: 在 Token173 里模型 ID 为 `sd-2-5-480p`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。
+Q: SD 2.5 480p 的价格和上下文是多少？
+A: 价格口径：按次计费，以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。
+Q: SD 2.5 480p 适合什么任务？
+A: 480p 档视频 / 图像任务。SD 2.5 480p，ID 里的 480p 即档位信息，换到 720p / 1080p 是另一档价格。
+Q: SD 2.5 480p 和同系列型号怎么选？
+A: 按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。
+
+## 横向对比
+
+### GPT-6.3 Astra vs Claude Opus 5.6：旗舰怎么选
+两款都是 2027 年 12 月发布的新旗舰：GPT-6.3 Astra 是 6.2 Astra 的同价替换，新增音频输入、视频理解与 24 小时持续推理；Claude Opus 5.6 与 5.5 同价换代，主攻长程 Agent 编码与专业知识工作。价格差一倍，选型先看任务类型和预算。
+
+| 项目 | gpt-6.3-astra | claude-opus-5-6 |
+|---|---|---|
+| 模型 ID | gpt-6.3-astra | claude-opus-5-6 |
+| 发布时间 | 2027-12-11 | 2027-12-21 |
+| 标准价（每百万 token） | $8 / $40（缓存输入 $0.40） | $4 / $20（缓存读 $0.20） |
+| 上下文 / 最大输出 | 1.05M / 以官方为准 | 1M / 128K |
+| 批处理 | Batch $4 / $20 | Batch $2 / $10 |
+| 特色能力 | 原生音频输入、video_read、24 小时持续推理 | adaptive thinking 常开、视觉与空间理解 |
+| 官方评测（各自口径） | Vals Index v2.3 71.7%；Terminal-Bench 4.1 67.3% | Terminal-Bench 4.1 73.0%；FrontierCode 2.0 57.6% |
+
+#### 怎么选
+- 优先 GPT-6.3 Astra：需要音频输入、视频理解、超长持续推理，或已经在用 GPT-6.2 Astra 想原价升级。
+- 优先 Claude Opus 5.6：长程 Agent 编码、跨文件重构、专业知识工作，且希望单价控制在 $4 / $20。
+- 两个都留：主力用 Opus 5.6 跑日常 Agent，遇到视频/音频或超长任务切 GPT-6.3 Astra；同一个 Key 换模型 ID 即可。
+
+#### 常见问题
+Q: GPT-6.3 Astra 和 Claude Opus 5.6 价格差多少？
+A: 标准价 GPT-6.3 Astra 是输入 $8 / 输出 $40，Claude Opus 5.6 是输入 $4 / 输出 $20，后者单价是前者的一半；实际账单还要乘平台倍率与兑换口径，以 Token173 控制台为准。
+
+Q: 做视频理解选哪个？
+A: 优先 GPT-6.3 Astra，它带 video_read 工具，可自行挑选视频片段，必要时回看高帧率或听声音，只输出文本。
+
+Q: 两个模型能共用一个 Key 吗？
+A: 可以。在 Token173 同一个 Key、同一个 base_url 下，把 model 分别换成 `gpt-6.3-astra` 或 `claude-opus-5-6` 即可。
+
+页面: https://token173.github.io/compare/gpt-6-3-astra-vs-claude-opus-5-6/
+
+### GPT-6.3 Astra vs GPT-6.2 Astra：同价升级值不值得换
+GPT-6.3 Astra 是 GPT-6.2 Astra 的同价替换：价格没变、上下文没变，新增原生音频输入、video_read 工具和最长 24 小时的持续推理。新项目直接用 6.3，存量项目按需迁移。
+
+| 项目 | gpt-6.3-astra | gpt-6.2-astra |
+|---|---|---|
+| 模型 ID | gpt-6.3-astra | gpt-6.2-astra |
+| 发布时间 | 2027-12-11 | 2027-11-17 |
+| 标准价（每百万 token） | $8 / $40（缓存输入 $0.40） | $8 / $40（缓存输入 $0.40） |
+| 长上下文（输入超 272K） | $16 / $0.80 / $60 | 按更高档费率计 |
+| 上下文 | 1.05M | 1.05M |
+| 新增能力 | 原生音频输入、video_read、24 小时持续推理 | —（6.3 的持续推理需走 Responses API） |
+| 响应速度 | 官方称标准档/快速档约快 25% | 基准 |
+
+#### 怎么选
+- 直接用 GPT-6.3 Astra：新项目，或需要音频输入、视频理解、持续推理的场景。
+- 继续用 GPT-6.2 Astra：存量 Prompt 已稳定、暂不需要新能力，可先做小流量对照再迁移。
+- 迁移检查：把 model 换掉后，用同一批固定样本回归一遍格式与工具调用；持续推理场景改用 Responses API。
+
+#### 常见问题
+Q: GPT-6.3 Astra 比 GPT-6.2 Astra 贵吗？
+A: 不贵。两者标准价同为每百万 token 输入 $8 / 输出 $40，缓存输入 $0.40；长上下文超过 272K 时按对应高档费率计。
+
+Q: GPT-6.2 Astra 还能用吗？
+A: 可以。6.3 是同价接替者，新项目优先 6.3，存量项目仍可继续使用 6.2。
+
+Q: 6.3 有 Sol 或 Terra 版本吗？
+A: 截至发布，6.3 只有 Astra 一款，没有 6.3 Sol / Terra；中档主力仍是 gpt-6.2-sol。
+
+页面: https://token173.github.io/compare/gpt-6-3-astra-vs-gpt-6-2-astra/
+
+### Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰
+Claude Sonnet 5.6 和 Opus 5.6 同在 2027-12-21 发布，均为同价换代：Sonnet 5.6 是 $2 / $10 的日常主力，Opus 5.6 是 $4 / $20 的旗舰。两者上下文都是 1M / 最大输出 128K，知识截止 2027-10。
+
+| 项目 | claude-sonnet-5-6 | claude-opus-5-6 |
+|---|---|---|
+| 模型 ID | claude-sonnet-5-6 | claude-opus-5-6 |
+| 标准价（每百万 token） | $2 / $10 | $4 / $20 |
+| 缓存读 | $0.10 | $0.20 |
+| 上下文 / 最大输出 | 1M / 128K | 1M / 128K |
+| 默认 effort | 由 5.5 的 High 降为 Medium | Medium |
+| Terminal-Bench 4.1 | 67.9% | 73.0% |
+| FrontierCode 2.0 | 52.1% | 57.6% |
+| Harvey LAB 2.0（Elo） | 2109 | 2219 |
+
+#### 怎么选
+- 优先 Claude Sonnet 5.6：日常编码、单文件修改、客服工单、常规文案等高频任务，成本优先。
+- 优先 Claude Opus 5.6：架构决策、复杂重构、深度调试、长程 Agent 与专业知识工作。
+- 分层使用：Sonnet 5.6 做默认，遇到连续失败、跨文件重构或复杂推理再升 Opus 5.6，仍用同一个 Key。
+
+#### 常见问题
+Q: Claude Sonnet 5.6 和 Opus 5.6 上下文一样吗？
+A: 一样，都是 1M 上下文、最大输出 128K，知识截止都是 2027-10。
+
+Q: Sonnet 5.6 比 5.5 贵了吗？
+A: 没有，Sonnet 5.6 与 5.5 同价，仍是输入 $2 / 输出 $10。
+
+Q: Sonnet 5.6 默认 effort 变了怎么办？
+A: Sonnet 5.6 默认 effort 由 5.5 的 High 降到 Medium；对效果敏感的调用显式把 effort 设回 High，再用固定样本回归验证。
+
+页面: https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/
+
+### GPT-6.1 Sol vs GPT-6.2 Sol：中档主力选哪代
+GPT-6.1 Sol（2027-09-29）和 GPT-6.2 Sol（2027-11-17）同为每百万 token 输入 $2 / 输出 $10 的中档主力，上下文都约 105 万、最大输出约 13 万。新项目直接用 6.2 Sol，旧项目可按需迁移。
+
+| 项目 | gpt-6.1-sol | gpt-6.2-sol |
+|---|---|---|
+| 模型 ID | gpt-6.1-sol | gpt-6.2-sol |
+| 发布时间 | 2027-09-29 | 2027-11-17 |
+| 标准价（每百万 token） | $2 / $10（缓存输入 $0.10） | $2 / $10（缓存输入 $0.10） |
+| 上下文 / 最大输出 | 约 105 万 / 约 13 万 | 约 105 万 / 约 13 万 |
+| 官方评测口径 | DeepSWE v1.1 与 GPT-6 Astra 持平，成本约五分之一 | FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一 |
+| 定位 | 上一代中档，适合存量 | 当前日常主力：编码、多步业务流与 Agent 后台 |
+
+#### 怎么选
+- 优先 GPT-6.2 Sol：新项目，或需要当前主力、持续更新的中档模型。
+- 继续用 GPT-6.1 Sol：存量 Prompt 已稳定，或只想做低成本对照。
+- 预算敏感：轻档任务交给 `gpt-6.1-terra`（$1 / $5），重任务再升 `gpt-6.3-astra`。
+
+#### 常见问题
+Q: GPT-6.2 Sol 比 GPT-6.1 Sol 贵吗？
+A: 不贵，两者都是输入 $2 / 输出 $10，缓存输入 $0.10。
+
+Q: GPT-6.2 Sol 适合什么任务？
+A: 日常编码、函数级修改、单测、客服工单、结构化输出、多步业务流和 Agent 后台请求。
+
+Q: GPT-6.3 有 Sol 吗？
+A: 截至发布，GPT-6.3 只有 Astra 一款，没有 6.3 Sol / Terra，中档主力仍是 gpt-6.2-sol。
+
+页面: https://token173.github.io/compare/gpt-6-1-sol-vs-gpt-6-2-sol/

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Sonnet 5.6 vs Opus 5.6：价格、评测与选型对比</title>
+<meta name="description" content="Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。">
+<meta name="keywords" content="Claude Sonnet 5.6,Claude Opus 5.6,模型对比对比,Token173">
+<meta name="author" content="Token173">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Token173 API 中转笔记">
+<meta property="og:title" content="Claude Sonnet 5.6 vs Opus 5.6：价格、评测与选型对比">
+<meta property="og:description" content="Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。">
+<meta property="og:url" content="https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Claude Sonnet 5.6 vs Opus 5.6：价格、评测与选型对比">
+<meta name="twitter:description" content="Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰", "description": "Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/"}, "articleSection": "横向对比"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Sonnet 5.6 和 Opus 5.6 上下文一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "一样，都是 1M 上下文、最大输出 128K，知识截止都是 2027-10。"}}, {"@type": "Question", "name": "Sonnet 5.6 比 5.5 贵了吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有，Sonnet 5.6 与 5.5 同价，仍是输入 $2 / 输出 $10。"}}, {"@type": "Question", "name": "Sonnet 5.6 默认 effort 变了怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "Sonnet 5.6 默认 effort 由 5.5 的 High 降到 Medium；对效果敏感的调用显式把 effort 设回 High，再用固定样本回归验证。"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "横向对比", "item": "https://token173.github.io/compare/"}, {"@type": "ListItem", "position": 3, "name": "Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰", "item": "https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
+</head>
+<body class="article">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>Token173</span><em>API 中转笔记</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/topics/">分类</a>
+      <a href="/models/">型号</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/about/">关于</a>
+      <a class="nav-official" href="https://token173.net" target="_blank" rel="noopener">官网</a>
+    </nav>
+    <form class="search" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="搜索教程、型号、报错…" autocomplete="off" aria-label="站内搜索">
+      <div id="search-results" class="search-results" hidden></div>
+    </form>
+  </div>
+</header>
+<nav class="wrap breadcrumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/compare/">横向对比</a></li><li aria-current="page">Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰</li></ol></nav>
+<main id="main" class="wrap"><div class="article-layout">
+<div class="article-body">
+<h1>Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰</h1>
+<div class="meta-line"><span class="tag">横向对比</span><span>更新：2027-12-31</span><span class="dot">·</span><span><a href="/models/claude-sonnet-5-6/">claude-sonnet-5-6</a> / <a href="/models/claude-opus-5-6/">claude-opus-5-6</a></span></div>
+<div class="answer"><strong>一句话答案</strong><p>Claude Sonnet 5.6 和 Opus 5.6 同在 2027-12-21 发布，均为同价换代：Sonnet 5.6 是 $2 / $10 的日常主力，Opus 5.6 是 $4 / $20 的旗舰。两者上下文都是 1M / 最大输出 128K，知识截止 2027-10。</p></div>
+<h2>关键参数对照</h2><div class="table-wrap"><table><thead><tr><th>项目</th><th>Claude Sonnet 5.6</th><th>Claude Opus 5.6</th></tr></thead><tbody><tr><th>模型 ID</th><td><code>claude-sonnet-5-6</code></td><td><code>claude-opus-5-6</code></td></tr><tr><th>标准价（每百万 token）</th><td>$2 / $10</td><td>$4 / $20</td></tr><tr><th>缓存读</th><td>$0.10</td><td>$0.20</td></tr><tr><th>上下文 / 最大输出</th><td>1M / 128K</td><td>1M / 128K</td></tr><tr><th>默认 effort</th><td>由 5.5 的 High 降为 Medium</td><td>Medium</td></tr><tr><th>Terminal-Bench 4.1</th><td>67.9%</td><td>73.0%</td></tr><tr><th>FrontierCode 2.0</th><td>52.1%</td><td>57.6%</td></tr><tr><th>Harvey LAB 2.0（Elo）</th><td>2109</td><td>2219</td></tr></tbody></table></div>
+<h2>跑分与成本口径</h2><ul><li><strong>单价差一倍</strong>：Sonnet 5.6 输入 $2 / 输出 $10，Opus 5.6 输入 $4 / 输出 $20，缓存读也差一倍。</li><li><strong>评测差距</strong>：官方口径下 Opus 5.6 在 FrontierCode 2.0、Terminal-Bench 4.1 与 Harvey LAB 2.0 上均高于 Sonnet 5.6，但差距不是代差。</li><li><strong>默认 effort</strong>：Sonnet 5.6 默认 effort 由 5.5 的 High 降为 Medium，迁移后如果效果下降，先把这个参数调回来。</li><li><strong>思考模式</strong>：两者 adaptive thinking 都常开，关闭会报错。</li></ul>
+<h2>怎么选</h2><h3>优先 Claude Sonnet 5.6</h3><p>日常编码、单文件修改、客服工单、常规文案等高频任务，成本优先。</p><h3>优先 Claude Opus 5.6</h3><p>架构决策、复杂重构、深度调试、长程 Agent 与专业知识工作。</p><h3>分层使用</h3><p>Sonnet 5.6 做默认，遇到连续失败、跨文件重构或复杂推理再升 Opus 5.6，仍用同一个 Key。</p>
+<h2>同入口调用示例</h2><pre><code>curl https://token173.net/v1/chat/completions \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "claude-sonnet-5-6",
+    "messages": [{"role": "user", "content": "用三句话总结这份需求。"}]
+  }'
+# 换成 claude-opus-5-6 只需修改 model 字段，Key、base_url 与其余参数不变</code></pre>
+<h2 id="faq">常见问题</h2><div class="faq-item"><h3>Claude Sonnet 5.6 和 Opus 5.6 上下文一样吗？</h3><p>一样，都是 1M 上下文、最大输出 128K，知识截止都是 2027-10。</p></div><div class="faq-item"><h3>Sonnet 5.6 比 5.5 贵了吗？</h3><p>没有，Sonnet 5.6 与 5.5 同价，仍是输入 $2 / 输出 $10。</p></div><div class="faq-item"><h3>Sonnet 5.6 默认 effort 变了怎么办？</h3><p>Sonnet 5.6 默认 effort 由 5.5 的 High 降到 Medium；对效果敏感的调用显式把 effort 设回 High，再用固定样本回归验证。</p></div>
+<section class="related"><h2>相关模型与文章</h2><div class="grid"><article class="card"><a class="card-title" href="/articles/llm-relay-model-list-2027/">AI 中转站支持哪些模型：2027 型号 ID 整理</a><p class="card-desc">32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">AI中转站模型列表</span></div></article><article class="card"><a class="card-title" href="/articles/gpt-api-relay-models/">GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选</a><p class="card-desc">按轻中重三档绑型号，用综合单价而非折扣横比；附 2027 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">GPT中转平台</span></div></article><article class="card"><a class="card-title" href="/articles/claude-api-relay-models/">Claude 中转平台：长任务翻车复盘与型号配置</a><p class="card-desc">一次超时重发导致的缓存失效复盘，claude-opus-5-5 / sonnet-5-5 / haiku-5-5 分档、缓存命中率算法与长任务参数清单。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">Claude中转平台</span></div></article><article class="card"><a class="card-title" href="/articles/gpt-6-3-astra/">GPT-6.3 Astra 发布：gpt-6.3-astra 价格、能力与 6.2 对比</a><p class="card-desc">GPT-6.3 Astra（gpt-6.3-astra）12 月 11 日发布：标准价仍为 $8/$40，新增原生音频、视频理解与最长 24 小时持续推理，附官方评测数据、迁移</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">gpt-6.3-astra</span></div></article></div></section>
+</div>
+<aside class="toc"><strong>本页目录</strong><a href="/models/claude-sonnet-5-6/">Claude Sonnet 5.6</a><a href="/models/claude-opus-5-6/">Claude Opus 5.6</a><a href="/compare/">全部对比</a></aside>
+</div></main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><strong>Token173</strong> · 大模型 API 中转、聚合与接入的选型、排错和成本笔记</div>
+    <nav aria-label="页脚导航">
+      <a href="/topics/">分类</a><a href="/models/">型号索引</a><a href="/faq/">常见问题</a>
+      <a href="/about/">关于本站</a><a href="/sitemap.xml">站点地图</a><a href="/llms.txt">llms.txt</a><a href="https://token173.net" target="_blank" rel="noopener">官网</a>
+    </nav>
+    <p class="disclaimer">型号、价格与平台规则会调整，以各平台控制台当前公示为准；使用第三方接口服务请自行评估数据与资金风险。</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

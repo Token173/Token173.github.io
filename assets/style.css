@@ -150,6 +150,12 @@ tr:last-child td{border-bottom:0}
 .faq-item h3{margin:0 0 8px;font-size:17px}
 .faq-item p{margin:0;color:#3d4753;font-size:14.5px;line-height:1.8}
 .notfound{text-align:center;padding:100px 0}
+.answer{background:linear-gradient(135deg,#eef6ff,#f7fbff);border:1px solid #cfe0f7;border-radius:var(--radius);padding:18px 22px;margin:0 0 28px;font-size:15px;line-height:1.85}
+.answer strong{display:block;font-size:12px;letter-spacing:.12em;color:var(--brand-dark);margin-bottom:6px}
+.answer p{margin:0}
+.model-id{display:inline-block;font-family:var(--mono);font-size:.45em;font-weight:500;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-left:12px;vertical-align:middle}
+.chips a.chip{display:inline-block;background:var(--bg-soft);border:1px solid var(--line);color:var(--brand-dark);padding:7px 12px;font:13px var(--mono);border-radius:8px}
+.chips a.chip:hover{border-color:#9bb9e2;background:var(--brand-soft);text-decoration:none}
 @media(max-width:900px){
   .article-layout{grid-template-columns:1fr;gap:0}
   .toc{position:static;max-height:none;border-left:0;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:28px}

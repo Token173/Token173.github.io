@@ -231,6 +231,279 @@
   "c": "模型与型号专题"
  },
  {
+  "t": "Claude Opus 5.6（claude-opus-5-6）",
+  "d": "Anthropic 2027-12-21 发布的旗舰模型，与 5.5 同价换代，适合架构决策、复杂重构与长链 Agent。",
+  "u": "/models/claude-opus-5-6/",
+  "k": "Claude Opus 5.6 claude-opus-5-6 Claude 新旗舰：长程 Agent 编码、专业知识工作、视觉与空间理解",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Sonnet 5.6（claude-sonnet-5-6）",
+  "d": "Anthropic 2027-12-21 发布的日常主力，与 5.5 同价，适合日常编码、单文件修改和常规分析。",
+  "u": "/models/claude-sonnet-5-6/",
+  "k": "Claude Sonnet 5.6 claude-sonnet-5-6 Claude 日常主力：速度与智能的平衡",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Opus 5.5（claude-opus-5-5）",
+  "d": "Claude Opus 上一代旗舰，仍适合作为重推理、架构决策与跨文件重构的备选。",
+  "u": "/models/claude-opus-5-5/",
+  "k": "Claude Opus 5.5 claude-opus-5-5 上一代 Claude 旗舰，重任务与长程任务备选",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Opus 4.8（claude-opus-4-8）",
+  "d": "Claude Opus 4.8，适合存量项目兼容与对照测试。",
+  "u": "/models/claude-opus-4-8/",
+  "k": "Claude Opus 4.8 claude-opus-4-8 较早一代 Claude Opus 版本",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Sonnet 5.5（claude-sonnet-5-5）",
+  "d": "Claude Sonnet 5.5，适合日常编码、单文件修改与常规分析。",
+  "u": "/models/claude-sonnet-5-5/",
+  "k": "Claude Sonnet 5.5 claude-sonnet-5-5 Claude 日常主力上一代，性价比档",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Haiku 5.5（claude-haiku-5-5）",
+  "d": "Claude Haiku 5.5，单价低，适合分类、抽取、路由和后台小请求。",
+  "u": "/models/claude-haiku-5-5/",
+  "k": "Claude Haiku 5.5 claude-haiku-5-5 轻量高频：分类、抽取、路由与后台小任务",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Fable 5（claude-fable-5）",
+  "d": "Claude Fable 5，适合作为 Claude 家族中的推理向选择。",
+  "u": "/models/claude-fable-5/",
+  "k": "Claude Fable 5 claude-fable-5 Claude Fable 系列推理模型",
+  "c": "模型"
+ },
+ {
+  "t": "Claude Fable 5.1（claude-fable-5-1）",
+  "d": "Claude Fable 5.1，Fable 5 的升级版本，适合推理与复杂任务。",
+  "u": "/models/claude-fable-5-1/",
+  "k": "Claude Fable 5.1 claude-fable-5-1 Claude Fable 系列升级版本",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.3 Astra（gpt-6.3-astra）",
+  "d": "OpenAI 2027-12-11 发布的旗舰模型，6.2 Astra 的同价替换，新增原生音频输入、video_read 工具与持续推理。",
+  "u": "/models/gpt-6.3-astra/",
+  "k": "GPT-6.3 Astra gpt-6.3-astra 新旗舰：原生音频、视频理解、最长 24 小时持续推理",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.2 Astra（gpt-6.2-astra）",
+  "d": "OpenAI 2027-11-17 发布的旗舰，新项目优先用 6.3 Astra，存量项目可继续使用。",
+  "u": "/models/gpt-6.2-astra/",
+  "k": "GPT-6.2 Astra gpt-6.2-astra 上一代旗舰：复杂专业工作、科研、工程设计与长链任务",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.2 Sol（gpt-6.2-sol）",
+  "d": "OpenAI 2027-11-17 发布的中档主力，FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一。",
+  "u": "/models/gpt-6.2-sol/",
+  "k": "GPT-6.2 Sol gpt-6.2-sol 日常主力（中档）：编码、多步业务流与 Agent 后台",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.1 Sol（gpt-6.1-sol）",
+  "d": "OpenAI 2027-09-29 发布的上一代近身旗舰，日常主力优先 gpt-6.2-sol。",
+  "u": "/models/gpt-6.1-sol/",
+  "k": "GPT-6.1 Sol gpt-6.1-sol 上一代中档主力，中档价格覆盖日常任务",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.1 Terra（gpt-6.1-terra）",
+  "d": "OpenAI 2027-10-26 发布的轻档模型，单价是 6.1 Sol 的一半，适合分类、抽取、格式化与批量流水线。",
+  "u": "/models/gpt-6.1-terra/",
+  "k": "GPT-6.1 Terra gpt-6.1-terra 轻档：视觉理解、电脑操作、写作与批量任务",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6 Sol（gpt-6-sol）",
+  "d": "GPT-6 Sol，适合与 GPT-6.2 Sol / 6.1 Sol 做同族对照与存量兼容。",
+  "u": "/models/gpt-6-sol/",
+  "k": "GPT-6 Sol gpt-6-sol 较早一档 GPT-6 主力，常做同族对照",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6 Astra（gpt-6-astra）",
+  "d": "GPT-6 第一代旗舰，适合重推理与长文档分析。",
+  "u": "/models/gpt-6-astra/",
+  "k": "GPT-6 Astra gpt-6-astra 第一代 GPT-6 旗舰：重推理、长文档分析",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-5.6 Sol（gpt-5.6-sol）",
+  "d": "GPT-5.6 Sol，中高档日常任务与旧项目迁移备选。",
+  "u": "/models/gpt-5.6-sol/",
+  "k": "GPT-5.6 Sol gpt-5.6-sol 中高档日常任务",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-5.6 Terra（gpt-5.6-terra）",
+  "d": "GPT-5.6 Terra，适合常规推理、工具编排和轻中档日常任务。",
+  "u": "/models/gpt-5.6-terra/",
+  "k": "GPT-5.6 Terra gpt-5.6-terra 轻中档：常规推理与工具编排",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-5.5（gpt-5.5）",
+  "d": "GPT-5.5，老业务迁移与稳定档任务常用型号。",
+  "u": "/models/gpt-5.5/",
+  "k": "GPT-5.5 gpt-5.5 稳定档，老业务迁移时常用",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-5.4（gpt-5.4）",
+  "d": "GPT-5.4，适合旧项目兼容与对照。",
+  "u": "/models/gpt-5.4/",
+  "k": "GPT-5.4 gpt-5.4 较早版本，兼容旧项目",
+  "c": "模型"
+ },
+ {
+  "t": "gpt-image-2（gpt-image-2）",
+  "d": "OpenAI 这一代图像模型的统称，2.6 版拆为 Flare 和 Sunburst，新增透明背景、动态图和 SVG 矢量输出。",
+  "u": "/models/gpt-image-2/",
+  "k": "gpt-image-2 gpt-image-2 OpenAI 图像模型 2.6 代，支持 Flare 与 Sunburst",
+  "c": "模型"
+ },
+ {
+  "t": "gpt-image-2-d（gpt-image-2-d）",
+  "d": "gpt-image-2 的变体型号，ID 带后缀，容易手打错，请从 /v1/models 复制。",
+  "u": "/models/gpt-image-2-d/",
+  "k": "gpt-image-2-d gpt-image-2-d gpt-image-2 变体，按次计费",
+  "c": "模型"
+ },
+ {
+  "t": "Gemini 4 Carbon（gemini-4-carbon）",
+  "d": "Gemini 4 代旗舰档，定位「最强一档」，适合长任务、根因定位与代码审计；单价相对高，建议只把硬任务放进来。",
+  "u": "/models/gemini-4-carbon/",
+  "k": "Gemini 4 Carbon gemini-4-carbon Gemini 4 旗舰档：长任务、根因定位、代码审计",
+  "c": "模型"
+ },
+ {
+  "t": "Gemini 4 Argon（gemini-4-argon）",
+  "d": "Gemini 4 代上一档旗舰，定位日常开发主力，相比 gemini-4-carbon 成本更友好，适合作为 Gemini 4 系列的默认选择。",
+  "u": "/models/gemini-4-argon/",
+  "k": "Gemini 4 Argon gemini-4-argon Gemini 4 日常开发主力，覆盖面广、成本更友好",
+  "c": "模型"
+ },
+ {
+  "t": "Gemini 3.8 Flash（gemini-3.8-flash）",
+  "d": "Gemini 3.8 Flash，适合文档分类、批量摘要、图片初筛等高频任务。",
+  "u": "/models/gemini-3.8-flash/",
+  "k": "Gemini 3.8 Flash gemini-3.8-flash 高频、大批量、延迟敏感；长上下文与图片初筛",
+  "c": "模型"
+ },
+ {
+  "t": "Grok 4.7（grok-4.7）",
+  "d": "xAI Grok 4.7，走 OpenAI 兼容格式，可与 GPT、Claude、Gemini 共用一个 Key 调用。",
+  "u": "/models/grok-4.7/",
+  "k": "Grok 4.7 grok-4.7 xAI Grok 4 系列较高版本",
+  "c": "模型"
+ },
+ {
+  "t": "Grok 4.5（grok-4.5）",
+  "d": "xAI Grok 4.5，上一代版本，适合成本敏感场景下的 A/B 对照。",
+  "u": "/models/grok-4.5/",
+  "k": "Grok 4.5 grok-4.5 较早版本，成本敏感时可做 A/B 对照",
+  "c": "模型"
+ },
+ {
+  "t": "GLM-5.3 Flash（glm-5.3-flash）",
+  "d": "GLM-5.3 Flash，适合分类、抽取、格式化等轻档任务。",
+  "u": "/models/glm-5.3-flash/",
+  "k": "GLM-5.3 Flash glm-5.3-flash 轻档主力：分类、抽取、格式化",
+  "c": "模型"
+ },
+ {
+  "t": "DeepSeek V4（deepseek-v4）",
+  "d": "DeepSeek V4，适合常规推理、编码与中文任务。",
+  "u": "/models/deepseek-v4/",
+  "k": "DeepSeek V4 deepseek-v4 常规推理与编码",
+  "c": "模型"
+ },
+ {
+  "t": "DeepSeek V4 Pro 0813（deepseek-v4-pro-0813）",
+  "d": "DeepSeek V4 加强档，ID 带日期后缀，务必从 /v1/models 复制。",
+  "u": "/models/deepseek-v4-pro-0813/",
+  "k": "DeepSeek V4 Pro 0813 deepseek-v4-pro-0813 DeepSeek 加强档（带日期后缀）",
+  "c": "模型"
+ },
+ {
+  "t": "DeepSeek V4 Flash 0731（deepseek-v4-flash-0731）",
+  "d": "DeepSeek V4 轻量档，ID 带日期后缀，适合批量与轻档任务。",
+  "u": "/models/deepseek-v4-flash-0731/",
+  "k": "DeepSeek V4 Flash 0731 deepseek-v4-flash-0731 DeepSeek 轻量档（带日期后缀）",
+  "c": "模型"
+ },
+ {
+  "t": "Kimi K3（kimi-k3）",
+  "d": "Kimi K3，适合长上下文、长材料整理和重型规划任务。",
+  "u": "/models/kimi-k3/",
+  "k": "Kimi K3 kimi-k3 长上下文与材料整理",
+  "c": "模型"
+ },
+ {
+  "t": "MiniMax H3（minimax-h3）",
+  "d": "MiniMax H3，适合长文本与多模态任务备选。",
+  "u": "/models/minimax-h3/",
+  "k": "MiniMax H3 minimax-h3 长文本与多模态备选",
+  "c": "模型"
+ },
+ {
+  "t": "Doubao Seedance 2.0 Fast（doubao-seedance-2-0-fast-260128）",
+  "d": "豆包 Seedance 2.0 视频生成快速档，适合异步任务与批量视频生成。",
+  "u": "/models/doubao-seedance-2-0-fast-260128/",
+  "k": "Doubao Seedance 2.0 Fast doubao-seedance-2-0-fast-260128 Seedance 视频生成快速档",
+  "c": "模型"
+ },
+ {
+  "t": "SD 2.5 480p（sd-2-5-480p）",
+  "d": "SD 2.5 480p，ID 里的 480p 即档位信息，换到 720p / 1080p 是另一档价格。",
+  "u": "/models/sd-2-5-480p/",
+  "k": "SD 2.5 480p sd-2-5-480p 480p 档视频 / 图像任务",
+  "c": "模型"
+ },
+ {
+  "t": "GPT-6.3 Astra vs Claude Opus 5.6：旗舰怎么选",
+  "d": "GPT-6.3 Astra 与 Claude Opus 5.6 的关键参数、官方评测口径、成本与适用场景对比，附同入口调用代码与常见问题。",
+  "u": "/compare/gpt-6-3-astra-vs-claude-opus-5-6/",
+  "k": "gpt-6.3-astra claude-opus-5-6 对比",
+  "c": "横向对比"
+ },
+ {
+  "t": "GPT-6.3 Astra vs GPT-6.2 Astra：同价升级值不值得换",
+  "d": "GPT-6.3 Astra 与 GPT-6.2 Astra 同价同上下文，差异在原生音频、video_read 与 24 小时持续推理。对比参数、迁移注意事项与常见问题。",
+  "u": "/compare/gpt-6-3-astra-vs-gpt-6-2-astra/",
+  "k": "gpt-6.3-astra gpt-6.2-astra 对比",
+  "c": "横向对比"
+ },
+ {
+  "t": "Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰",
+  "d": "Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。",
+  "u": "/compare/claude-sonnet-5-6-vs-claude-opus-5-6/",
+  "k": "claude-sonnet-5-6 claude-opus-5-6 对比",
+  "c": "横向对比"
+ },
+ {
+  "t": "GPT-6.1 Sol vs GPT-6.2 Sol：中档主力选哪代",
+  "d": "GPT-6.1 Sol 与 GPT-6.2 Sol 同为 $2/$10，对比发布时间、评测与成本口径、迁移建议与常见问题。",
+  "u": "/compare/gpt-6-1-sol-vs-gpt-6-2-sol/",
+  "k": "gpt-6.1-sol gpt-6.2-sol 对比",
+  "c": "横向对比"
+ },
+ {
+  "t": "横向对比",
+  "d": "四组主力模型的价格、评测与选型对比",
+  "u": "/compare/",
+  "k": "模型对比 横向对比",
+  "c": "横向对比"
+ },
+ {
   "t": "选型与推荐 分类",
   "d": "如何判断一家 API 中转站能不能进生产：判断标准、压测方法、企业采购清单、自建与托管的成本账，以及不同平台的定位差异。",
   "u": "/topics/selection/",
@@ -274,9 +547,9 @@
  },
  {
   "t": "2027 中转站模型 ID 索引",
-  "d": "32 个型号按家族分组，含校验脚本",
+  "d": "34 个型号按家族分组，含校验脚本",
   "u": "/models/",
-  "k": "claude-opus-5-6 claude-sonnet-5-6 claude-opus-5-5 claude-opus-4-8 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5 claude-fable-5-1 gpt-6.3-astra gpt-6.2-astra gpt-6.2-sol gpt-6.1-sol gpt-6.1-terra gpt-6-sol gpt-6-astra gpt-5.6-sol gpt-5.6-terra gpt-5.5 gpt-5.4 gpt-image-2 gpt-image-2-d gemini-3.8-flash grok-4.7 grok-4.5 glm-5.3-flash deepseek-v4 deepseek-v4-pro-0813 deepseek-v4-flash-0731 kimi-k3 minimax-h3 doubao-seedance-2-0-fast-260128 sd-2-5-480p",
+  "k": "claude-opus-5-6 claude-sonnet-5-6 claude-opus-5-5 claude-opus-4-8 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5 claude-fable-5-1 gpt-6.3-astra gpt-6.2-astra gpt-6.2-sol gpt-6.1-sol gpt-6.1-terra gpt-6-sol gpt-6-astra gpt-5.6-sol gpt-5.6-terra gpt-5.5 gpt-5.4 gpt-image-2 gpt-image-2-d gemini-4-carbon gemini-4-argon gemini-3.8-flash grok-4.7 grok-4.5 glm-5.3-flash deepseek-v4 deepseek-v4-pro-0813 deepseek-v4-flash-0731 kimi-k3 minimax-h3 doubao-seedance-2-0-fast-260128 sd-2-5-480p",
   "c": "型号"
  },
  {

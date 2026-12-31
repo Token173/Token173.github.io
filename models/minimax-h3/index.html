@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax H3（minimax-h3）价格、上下文与接入教程 - Token173</title>
+<meta name="description" content="MiniMax H3：长文本与多模态备选 价格 以控制台为准，上下文 以控制台为准，以官方公布为准 发布。附接入示例、提示词模板与常见问题。">
+<meta name="keywords" content="MiniMax H3,minimax-h3,Token173,API中转">
+<meta name="author" content="Token173">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://token173.github.io/models/minimax-h3/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Token173 API 中转笔记">
+<meta property="og:title" content="MiniMax H3（minimax-h3）价格、上下文与接入教程 - Token173">
+<meta property="og:description" content="MiniMax H3：长文本与多模态备选 价格 以控制台为准，上下文 以控制台为准，以官方公布为准 发布。附接入示例、提示词模板与常见问题。">
+<meta property="og:url" content="https://token173.github.io/models/minimax-h3/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MiniMax H3（minimax-h3）价格、上下文与接入教程 - Token173">
+<meta name="twitter:description" content="MiniMax H3：长文本与多模态备选 价格 以控制台为准，上下文 以控制台为准，以官方公布为准 发布。附接入示例、提示词模板与常见问题。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MiniMax H3（minimax-h3）", "description": "MiniMax H3，适合长文本与多模态任务备选。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/models/minimax-h3/"}, "articleSection": "模型说明"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MiniMax H3 的模型 ID 是什么？怎么调用？", "acceptedAnswer": {"@type": "Answer", "text": "在 Token173 里模型 ID 为 `minimax-h3`，走 OpenAI 兼容入口 `https://token173.net/v1`，同一个 Key 即可调用；上线前先用 `/v1/models` 核对一次当前可用型号。"}}, {"@type": "Question", "name": "MiniMax H3 的价格和上下文是多少？", "acceptedAnswer": {"@type": "Answer", "text": "价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。"}}, {"@type": "Question", "name": "MiniMax H3 适合什么任务？", "acceptedAnswer": {"@type": "Answer", "text": "长文本与多模态备选。MiniMax H3，适合长文本与多模态任务备选。"}}, {"@type": "Question", "name": "MiniMax H3 和同系列型号怎么选？", "acceptedAnswer": {"@type": "Answer", "text": "按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。"}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "型号索引", "item": "https://token173.github.io/models/"}, {"@type": "ListItem", "position": 3, "name": "MiniMax H3", "item": "https://token173.github.io/models/minimax-h3/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
+</head>
+<body class="article">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>Token173</span><em>API 中转笔记</em></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/topics/">分类</a>
+      <a href="/models/">型号</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/about/">关于</a>
+      <a class="nav-official" href="https://token173.net" target="_blank" rel="noopener">官网</a>
+    </nav>
+    <form class="search" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="搜索教程、型号、报错…" autocomplete="off" aria-label="站内搜索">
+      <div id="search-results" class="search-results" hidden></div>
+    </form>
+  </div>
+</header>
+<nav class="wrap breadcrumbs" aria-label="面包屑"><ol><li><a href="/">首页</a></li><li><a href="/models/">型号索引</a></li><li aria-current="page">MiniMax H3</li></ol></nav>
+<main id="main" class="wrap"><div class="article-layout">
+<div class="article-body">
+<h1>MiniMax H3<span class="model-id">minimax-h3</span></h1>
+<div class="meta-line"><span class="tag">国产线</span><span>发布：以官方公布为准</span><span class="dot">·</span><span>模型 ID：<code>minimax-h3</code></span></div>
+<div class="answer" id="answer"><strong>一句话答案</strong><p>MiniMax H3 的模型 ID 是 <code>minimax-h3</code>，长文本与多模态备选。价格：以控制台为准；上下文：以控制台为准；发布时间：以官方公布为准。接入地址：<code>https://token173.net/v1</code>（OpenAI 兼容，同一个 Key）。</p></div>
+<h2>模型定位</h2><p>MiniMax H3，适合长文本与多模态任务备选。</p>
+<h2 id="spec">规格与价格</h2>
+<div class="table-wrap"><table><tbody>
+<tr><th>模型 ID</th><td><code>minimax-h3</code></td></tr>
+<tr><th>所属系列</th><td>国产线</td></tr>
+<tr><th>定位</th><td>长文本与多模态备选</td></tr>
+<tr><th>价格</th><td>以控制台为准</td></tr>
+<tr><th>上下文</th><td>以控制台为准</td></tr>
+<tr><th>发布时间</th><td>以官方公布为准</td></tr>
+</tbody></table></div>
+<h2>能力要点</h2><ul><li>长文本与多模态备选</li></ul>
+<h2>接入示例</h2><pre><code>curl https://token173.net/v1/chat/completions \
+  -H "Authorization: Bearer sk-你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "minimax-h3",
+    "messages": [{"role": "user", "content": "你好，用三句话介绍你能做什么。"}]
+  }'</code></pre>
+<h2>提示词模板</h2><h3>代码修改</h3><pre><code>你是一名资深后端工程师。请阅读下面这段代码，先列出潜在 bug、边界条件和性能隐患，再给出最小修改 diff，并说明改动理由。
+```
+{粘贴代码}
+```</code></pre><h3>长文分析</h3><pre><code>请分析下面这份材料，按四部分输出：① 三句话结论 ② 关键论据与数据 ③ 风险、反例与信息缺口 ④ 建议的下一步行动。
+材料：{粘贴材料}</code></pre><h3>结构化输出</h3><pre><code>请从下面的文本中抽取字段，只输出合法 JSON，不要解释：{"问题类型":"","紧急程度":"高/中/低","涉及产品":"","摘要":""}。
+原文：{粘贴原文}</code></pre>
+<h2 id="faq">常见问题</h2><div class="faq-item"><h3>MiniMax H3 的模型 ID 是什么？怎么调用？</h3><p>在 Token173 里模型 ID 为 <code>minimax-h3</code>，走 OpenAI 兼容入口 <code>https://token173.net/v1</code>，同一个 Key 即可调用；上线前先用 <code>/v1/models</code> 核对一次当前可用型号。</p></div><div class="faq-item"><h3>MiniMax H3 的价格和上下文是多少？</h3><p>价格口径：以控制台为准；上下文：以控制台为准。中转站实际按平台倍率与兑换口径结算，以 Token173 控制台当前公示为准。</p></div><div class="faq-item"><h3>MiniMax H3 适合什么任务？</h3><p>长文本与多模态备选。MiniMax H3，适合长文本与多模态任务备选。</p></div><div class="faq-item"><h3>MiniMax H3 和同系列型号怎么选？</h3><p>按任务档位选：轻档做分类、抽取、格式化，中档跑日常编码与业务流，重档做架构、复杂重构与长链任务；同系列型号都在一个 Key 下，换模型 ID 即可对照。</p></div>
+<h2>同系列型号</h2><div class="chips"><a class="chip" href="/models/glm-5.3-flash/">glm-5.3-flash</a><a class="chip" href="/models/deepseek-v4/">deepseek-v4</a><a class="chip" href="/models/deepseek-v4-pro-0813/">deepseek-v4-pro-0813</a><a class="chip" href="/models/deepseek-v4-flash-0731/">deepseek-v4-flash-0731</a><a class="chip" href="/models/kimi-k3/">kimi-k3</a></div>
+<section class="related"><h2>延伸阅读</h2><div class="grid"><article class="card"><a class="card-title" href="/articles/llm-relay-model-list-2027/">AI 中转站支持哪些模型：2027 型号 ID 整理</a><p class="card-desc">32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">AI中转站模型列表</span></div></article><article class="card"><a class="card-title" href="/articles/gpt-api-relay-models/">GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选</a><p class="card-desc">按轻中重三档绑型号，用综合单价而非折扣横比；附 2027 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">GPT中转平台</span></div></article><article class="card"><a class="card-title" href="/articles/claude-api-relay-models/">Claude 中转平台：长任务翻车复盘与型号配置</a><p class="card-desc">一次超时重发导致的缓存失效复盘，claude-opus-5-5 / sonnet-5-5 / haiku-5-5 分档、缓存命中率算法与长任务参数清单。</p><div class="card-meta"><span class="tag">模型与型号专题</span><span class="kw">Claude中转平台</span></div></article></div></section>
+</div>
+<aside class="toc"><strong>本页目录</strong><a href="#answer">一句话答案</a><a href="#spec">规格与价格</a><a href="#faq">常见问题</a></aside>
+</div></main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><strong>Token173</strong> · 大模型 API 中转、聚合与接入的选型、排错和成本笔记</div>
+    <nav aria-label="页脚导航">
+      <a href="/topics/">分类</a><a href="/models/">型号索引</a><a href="/faq/">常见问题</a>
+      <a href="/about/">关于本站</a><a href="/sitemap.xml">站点地图</a><a href="/llms.txt">llms.txt</a><a href="https://token173.net" target="_blank" rel="noopener">官网</a>
+    </nav>
+    <p class="disclaimer">型号、价格与平台规则会调整，以各平台控制台当前公示为准；使用第三方接口服务请自行评估数据与资金风险。</p>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
