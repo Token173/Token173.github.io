@@ -1088,6 +1088,13 @@ DNS 未生效前不要放 `CNAME` 文件，否则默认域名会被重定向到�
 内容按公开资料与实际接入过程整理，不列无来源排行、不承诺折扣或 SLA 数字。型号 ID、价格与平台规则会调整，一律以平台控制台当前公示为准。第三方中转存在数据与资金风险，站点已作提示。
 
 站点与提交记录不包含任何个人联系方式。
+
+## 站内导航
+
+- 模型详情页：<https://token173.github.io/models/>
+- 横向对比：<https://token173.github.io/compare/>
+- 价格与接入：<https://token173.net>
+- llms.txt：<https://token173.github.io/llms.txt>
 """ % BASE
     write("README.md", readme)
 

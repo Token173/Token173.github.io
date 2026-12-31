@@ -63,10 +63,9 @@ DNS 未生效前不要放 `CNAME` 文件，否则默认域名会被重定向到�
 
 站点与提交记录不包含任何个人联系方式。
 
-
 ## 站内导航
 
+- 模型详情页：<https://token173.github.io/models/>
 - 横向对比：<https://token173.github.io/compare/>
-- 全部模型：<https://token173.github.io/models/>
 - 价格与接入：<https://token173.net>
 - llms.txt：<https://token173.github.io/llms.txt>
