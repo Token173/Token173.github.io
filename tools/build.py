@@ -9,7 +9,7 @@ import html
 import shutil
 from pathlib import Path
 from datetime import date
-from seo_data import MODEL_META, COMPARES, PROMPTS
+from site_data import MODEL_META, COMPARES, PROMPTS
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = Path(os.environ.get("CONTENT_DIR", str(ROOT / "content")))
@@ -40,7 +40,7 @@ MODELS = {
     "视觉生成": ["doubao-seedance-2-0-fast-260128", "sd-2-5-480p"],
 }
 
-# no, slug, seo_title, description, primary_kw, extra_kws, topic, extra_related
+# no, slug, page_title, description, primary_kw, extra_kws, topic, extra_related
 META = [
 (1,"best-api-relay-2027","2027 好用的 API 中转站推荐：稳定靠谱实测对比","换了七八家之后总结的 API 中转站验收标准与横向对比，含踩坑经过、48 小时压测动作、主流平台定位和 2027 年行业背景。","好用的API中转站推荐",["稳定靠谱好用中转站推荐","2027中转站推荐","API中转站横评"],"selection",[2,17,4]),
 (2,"token-relay-trust-checklist","靠谱的 token 中转站推荐：五条自检标准","不靠口碑判断中转站靠不靠谱：请求级日志、倍率与兑换口径、小额起充、运营主体、状态页，附一次真实筛选记录和风险自查表。","靠谱的token中转站推荐",["中转站会不会跑路","API中转站怎么判断","稳定中转站"],"risk",[14,15,4]),
@@ -169,7 +169,7 @@ def jsonld(obj):
     return '<script type="application/ld+json">%s</script>' % json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-def shell(*, title, seo_title, desc, kws, body, canonical, breadcrumbs, extra_head="", page_type="website"):
+def shell(*, title, page_title, desc, kws, body, canonical, breadcrumbs, extra_head="", page_type="website"):
     bc_html = "".join(
         '<li><a href="%s">%s</a></li>' % (u, esc(t)) if u else '<li aria-current="page">%s</li>' % esc(t)
         for t, u in breadcrumbs
@@ -191,7 +191,7 @@ def shell(*, title, seo_title, desc, kws, body, canonical, breadcrumbs, extra_he
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{seo_title}</title>
+<title>{page_title}</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="{kws}">
 <meta name="author" content="{brand}">
@@ -199,12 +199,12 @@ def shell(*, title, seo_title, desc, kws, body, canonical, breadcrumbs, extra_he
 <link rel="canonical" href="{base}{canonical}">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="{site_name}">
-<meta property="og:title" content="{seo_title}">
+<meta property="og:title" content="{page_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{base}{canonical}">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{seo_title}">
+<meta name="twitter:title" content="{page_title}">
 <meta name="twitter:description" content="{desc}">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
@@ -244,7 +244,7 @@ def shell(*, title, seo_title, desc, kws, body, canonical, breadcrumbs, extra_he
 <script src="/assets/app.js" defer></script>
 </body>
 </html>""".format(
-        seo_title=esc(seo_title), desc=esc(desc), kws=esc(kws), brand=BRAND,
+        page_title=esc(page_title), desc=esc(desc), kws=esc(kws), brand=BRAND,
         site_name=esc(SITE_NAME), site_tagline=esc(SITE_TAGLINE), base=BASE,
         canonical=canonical, ogtype="article" if page_type == "article" else "website",
         extra_head=extra_head, ld=jsonld(bc_ld) + jsonld(org), search_ld=search_ld,
@@ -500,6 +500,9 @@ def main():
             d = cand[0] if cand else None
         p = (d / "readme.md") if d else None
         if not p or not p.exists():
+            fb = CONTENT / ("%02d-%s.md" % (no, slug))
+            p = fb if fb.exists() else None
+        if not p or not p.exists():
             raise SystemExit("缺少源文件: %02d" % no)
         docs[no] = p.read_text(encoding="utf-8")
         # 同步源文到仓库，便于复现构建
@@ -517,12 +520,12 @@ def main():
     search_index, sitemap = [], []
 
     # ---- 文章页 ----
-    for no, slug, seo_title, desc, kw, extras, topic, extra_related in META:
+    for no, slug, page_title, desc, kw, extras, topic, extra_related in META:
         art_date = DATES.get("%02d" % no, TODAY)
         raw = docs[no]
         h1 = re.search(r"^#\s+(.*)$", raw, re.M).group(1).strip()
         body_html, toc = md_to_html(raw)
-        # 源文中以 > 开头的是编辑注记（搜索问法 / SEO 说明），属于元信息，不输出到可见正文。
+        # 源文中以 > 开头的是编辑注记（搜索问法 / 页面说明），属于元信息，不输出到可见正文。
         # 关键词由 title、H1、URL、meta description/keywords 承接，不以「我在布局关键词」的口吻出现在文章里。
         if body_html.startswith("<blockquote>"):
             body_html = re.sub(r"^<blockquote>.*?</blockquote>\s*", "", body_html, count=1, flags=re.S)
@@ -563,12 +566,12 @@ def main():
                  related="".join(article_card(r) for r in related), toc=toc_html)
         canonical = "/articles/%s/" % slug
         write("articles/%s/index.html" % slug, shell(
-            title=h1, seo_title=seo_title, desc=desc,
+            title=h1, page_title=page_title, desc=desc,
             kws=", ".join([kw] + list(extras) + ["Token173", "token173.net"]),
             body=body, canonical=canonical, page_type="article",
             breadcrumbs=[("首页", "/"), (TOPICS[topic][0], "/topics/%s/" % topic), (h1, "")],
             extra_head=jsonld(art_ld)))
-        search_index.append({"t": seo_title, "d": desc, "u": canonical,
+        search_index.append({"t": page_title, "d": desc, "u": canonical,
                              "k": " ".join([kw] + list(extras)), "c": TOPICS[topic][0]})
         sitemap.append(canonical)
 
@@ -667,7 +670,7 @@ def main():
                       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
             canonical = "/models/%s/" % mid
             write("models/%s/index.html" % mid, shell(
-                title=mname, seo_title="%s（%s）价格、上下文与接入教程 - Token173" % (mname, mid),
+                title=mname, page_title="%s（%s）价格、上下文与接入教程 - Token173" % (mname, mid),
                 desc="%s：%s 价格 %s，上下文 %s，%s 发布。附接入示例、提示词模板与常见问题。" % (mname, role, price, ctx, released),
                 kws="%s,%s,Token173,API中转" % (mname, mid), body=body, canonical=canonical,
                 page_type="article", breadcrumbs=[("首页", "/"), ("型号索引", "/models/"), (mname, "")],
@@ -731,7 +734,7 @@ def main():
                   "articleSection": "横向对比"}
         canonical = "/compare/%s/" % c["slug"]
         write("compare/%s/index.html" % c["slug"], shell(
-            title=c["title"], seo_title=c["seo_title"], desc=c["desc"],
+            title=c["title"], page_title=c["page_title"], desc=c["desc"],
             kws="%s,%s,%s对比,Token173" % (a_name, b_name, "模型对比"), body=body,
             canonical=canonical, page_type="article",
             breadcrumbs=[("首页", "/"), ("横向对比", "/compare/"), (c["title"], "")],
@@ -744,7 +747,7 @@ def main():
     cmp_body = ('<h1>横向对比</h1><p class="section-desc">按站内已公布的参数、价格与评测口径整理的模型对比，数据以平台控制台当前公示为准。</p>'
                 '<div class="grid">%s</div>' % "".join(compare_card(c) for c in COMPARES))
     write("compare/index.html", shell(
-        title="横向对比", seo_title="大模型横向对比｜GPT-6.3、Claude Opus 5.6、Sol 怎么选 - Token173",
+        title="横向对比", page_title="大模型横向对比｜GPT-6.3、Claude Opus 5.6、Sol 怎么选 - Token173",
         desc="GPT-6.3 Astra vs Claude Opus 5.6、GPT-6.3 vs GPT-6.2 Astra、Claude Sonnet 5.6 vs Opus 5.6、GPT-6.1 Sol vs 6.2 Sol 的横向对比与选型建议。",
         kws="模型对比,GPT-6.3 Astra,Claude Opus 5.6,GPT-6.2 Sol,Token173", body=cmp_body,
         canonical="/compare/", page_type="website",
@@ -765,7 +768,7 @@ def main():
             cards="".join(article_card(n) for n in nos))
         canonical = "/topics/%s/" % key
         write("topics/%s/index.html" % key, shell(
-            title=name, seo_title="%s｜API 中转教程与选型笔记 - Token173" % name,
+            title=name, page_title="%s｜API 中转教程与选型笔记 - Token173" % name,
             desc=desc[:150], kws=kws.replace("、", ",") + ",Token173",
             body=body, canonical=canonical,
             breadcrumbs=[("首页", "/"), ("分类", "/topics/"), (name, "")]))
@@ -780,7 +783,7 @@ def main():
             k=key, name=esc(name), desc=esc(desc[:110]), n=n, kws=esc(kws.split("、")[0]))
     topics_body += "</div>"
     write("topics/index.html", shell(
-        title="分类", seo_title="API 中转教程分类｜选型、接入、型号、计费、避坑 - Token173",
+        title="分类", page_title="API 中转教程分类｜选型、接入、型号、计费、避坑 - Token173",
         desc="按搜索意图整理的六组 API 中转内容：选型与推荐、国内直连与接入、模型与型号专题、计费与成本、避坑与风险、工程实践。",
         kws="API中转教程,中转站分类,大模型API选型,Token173",
         body=topics_body, canonical="/topics/",
@@ -805,7 +808,7 @@ def main():
               "".join(article_card(n) for n in [19, 7, 8, 9, 10, 20, 21, 22]))
     write("models/index.html", shell(
         title="模型 ID 索引",
-        seo_title="AI 中转站支持哪些模型｜2027 型号 ID 清单 - Token173",
+        page_title="AI 中转站支持哪些模型｜2027 型号 ID 清单 - Token173",
         desc="34 个中转站模型 ID 按 Claude、GPT、Gemini、Grok、国产线、视觉生成分组整理，附命名规则与 /v1/models 校验方法。",
         kws="中转站模型列表,claude-opus-5-5,gpt-6-sol,gemini-3.8-flash,grok-4.7,gpt-image-2,Token173",
         body="\n".join(mb), canonical="/models/",
@@ -847,7 +850,7 @@ def main():
               "mainEntity": [{"@type": "Question", "name": q,
                               "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}
     write("faq/index.html", shell(
-        title="常见问题", seo_title="API 中转站常见问题 FAQ｜选型、接入、计费、报错 - Token173",
+        title="常见问题", page_title="API 中转站常见问题 FAQ｜选型、接入、计费、报错 - Token173",
         desc="中转站是什么、国内直连要不要代理、倍率怎么算、扣费对不上怎么查、model not found、Claude Code 配置、余额与数据风险，十个高频问题一次讲清。",
         kws="API中转站FAQ,中转站倍率,model not found,Claude Code配置,余额清零,Token173",
         body="\n".join(fb), canonical="/faq/",
@@ -870,7 +873,7 @@ def main():
 <p>本站不代任何平台作资质背书，也不承诺稳定性或折扣数字。</p>
 <p><a href="/topics/">按分类浏览</a> · <a href="/models/">型号索引</a> · <a href="/faq/">常见问题</a></p>"""
     write("about/index.html", shell(
-        title="关于", seo_title="关于本站｜Token173 API 中转笔记",
+        title="关于", page_title="关于本站｜Token173 API 中转笔记",
         desc="本站的内容范围、更新口径与风险提示。",
         kws="关于本站,Token173,API中转笔记", body=about, canonical="/about/",
         breadcrumbs=[("首页", "/"), ("关于", "")]))
@@ -907,7 +910,7 @@ def main():
     home.append('</section>')
     write("index.html", shell(
         title="首页",
-        seo_title="AI 中转站推荐与大模型 API 接入教程｜2027 选型笔记 - Token173",
+        page_title="AI 中转站推荐与大模型 API 接入教程｜2027 选型笔记 - Token173",
         desc="好用的 API 中转站推荐、靠谱的 token 中转站怎么判断、国内直连 GPT 与 Claude 配置、模型型号清单、倍率对账与报错排查。33 篇可复现的技术笔记。",
         kws="AI中转站推荐,好用的API中转站推荐,靠谱的token中转站推荐,大模型API聚合平台,国内直连GPT,国内直连Claude,Token173",
         body="\n".join(home), canonical="/", page_type="home",
@@ -916,7 +919,7 @@ def main():
 
     # ---- 404 ----
     write("404.html", shell(
-        title="页面不存在", seo_title="页面不存在 - Token173",
+        title="页面不存在", page_title="页面不存在 - Token173",
         desc="页面不存在。", kws="Token173",
         body='<div class="notfound"><h1>404 · 页面不存在</h1><p>链接可能已调整，换个入口继续看。</p>'
              '<p><a href="/">回到首页</a> · <a href="/topics/">按分类浏览</a> · <a href="/sitemap.xml">站点地图</a></p></div>',
@@ -957,8 +960,8 @@ def main():
     for c in COMPARES:
         llms_lines.append("- [%s](%s/compare/%s/): %s" % (c["title"], BASE, c["slug"], c["desc"]))
     llms_lines += ["", "## 全部文章"]
-    for no, slug, seo_title, desc, kw, extras, topic, extra_related in META:
-        llms_lines.append("- [%s](%s/articles/%s/): %s" % (seo_title, BASE, slug, desc))
+    for no, slug, page_title, desc, kw, extras, topic, extra_related in META:
+        llms_lines.append("- [%s](%s/articles/%s/): %s" % (page_title, BASE, slug, desc))
     llms_lines.append("")
     write("llms.txt", "\n".join(llms_lines))
 
@@ -1033,7 +1036,7 @@ def main():
 - 内容源：`content/*.md`（33 篇）
 - 构建器：`tools/build.py`（33 篇文章 + 32 个模型详情页 + 4 篇横向对比 + 对比汇总页）
 - 机器可读：`/llms.txt`、`/llms-full.txt`、`/sitemap.xml`、`/assets/search-index.json`
-- 自动化：`scripts/indexnow.py` 与 `.github/workflows/indexnow.yml`（push 后向 IndexNow 提交变更 URL）
+- 自动化：`scripts/sync_site.py` 一键重建；`scripts/indexnow.py` 与 `.github/workflows/indexnow.yml`（push 后向 IndexNow 提交变更 URL）
 
 ## 重新构建
 

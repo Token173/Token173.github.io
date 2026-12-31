@@ -126,7 +126,7 @@ COMPARES = [
     {
         "slug": "gpt-6-3-astra-vs-claude-opus-5-6",
         "title": "GPT-6.3 Astra vs Claude Opus 5.6：旗舰怎么选",
-        "seo_title": "GPT-6.3 Astra vs Claude Opus 5.6：价格、评测与选型对比",
+        "page_title": "GPT-6.3 Astra vs Claude Opus 5.6：价格、评测与选型对比",
         "desc": "GPT-6.3 Astra 与 Claude Opus 5.6 的关键参数、官方评测口径、成本与适用场景对比，附同入口调用代码与常见问题。",
         "models": ["gpt-6.3-astra", "claude-opus-5-6"],
         "intro": "两款都是 2027 年 12 月发布的新旗舰：GPT-6.3 Astra 是 6.2 Astra 的同价替换，新增音频输入、视频理解与 24 小时持续推理；Claude Opus 5.6 与 5.5 同价换代，主攻长程 Agent 编码与专业知识工作。价格差一倍，选型先看任务类型和预算。",
@@ -160,7 +160,7 @@ COMPARES = [
     {
         "slug": "gpt-6-3-astra-vs-gpt-6-2-astra",
         "title": "GPT-6.3 Astra vs GPT-6.2 Astra：同价升级值不值得换",
-        "seo_title": "GPT-6.3 Astra vs GPT-6.2 Astra：同价升级差异与迁移清单",
+        "page_title": "GPT-6.3 Astra vs GPT-6.2 Astra：同价升级差异与迁移清单",
         "desc": "GPT-6.3 Astra 与 GPT-6.2 Astra 同价同上下文，差异在原生音频、video_read 与 24 小时持续推理。对比参数、迁移注意事项与常见问题。",
         "models": ["gpt-6.3-astra", "gpt-6.2-astra"],
         "intro": "GPT-6.3 Astra 是 GPT-6.2 Astra 的同价替换：价格没变、上下文没变，新增原生音频输入、video_read 工具和最长 24 小时的持续推理。新项目直接用 6.3，存量项目按需迁移。",
@@ -193,7 +193,7 @@ COMPARES = [
     {
         "slug": "claude-sonnet-5-6-vs-claude-opus-5-6",
         "title": "Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰",
-        "seo_title": "Claude Sonnet 5.6 vs Opus 5.6：价格、评测与选型对比",
+        "page_title": "Claude Sonnet 5.6 vs Opus 5.6：价格、评测与选型对比",
         "desc": "Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。",
         "models": ["claude-sonnet-5-6", "claude-opus-5-6"],
         "intro": "Claude Sonnet 5.6 和 Opus 5.6 同在 2027-12-21 发布，均为同价换代：Sonnet 5.6 是 $2 / $10 的日常主力，Opus 5.6 是 $4 / $20 的旗舰。两者上下文都是 1M / 最大输出 128K，知识截止 2027-10。",
@@ -227,7 +227,7 @@ COMPARES = [
     {
         "slug": "gpt-6-1-sol-vs-gpt-6-2-sol",
         "title": "GPT-6.1 Sol vs GPT-6.2 Sol：中档主力选哪代",
-        "seo_title": "GPT-6.1 Sol vs GPT-6.2 Sol：同价中档主力怎么选",
+        "page_title": "GPT-6.1 Sol vs GPT-6.2 Sol：同价中档主力怎么选",
         "desc": "GPT-6.1 Sol 与 GPT-6.2 Sol 同为 $2/$10，对比发布时间、评测与成本口径、迁移建议与常见问题。",
         "models": ["gpt-6.1-sol", "gpt-6.2-sol"],
         "intro": "GPT-6.1 Sol（2027-09-29）和 GPT-6.2 Sol（2027-11-17）同为每百万 token 输入 $2 / 输出 $10 的中档主力，上下文都约 105 万、最大输出约 13 万。新项目直接用 6.2 Sol，旧项目可按需迁移。",

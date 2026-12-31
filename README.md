@@ -6,7 +6,7 @@
 - 内容源：`content/*.md`（33 篇）
 - 构建器：`tools/build.py`（33 篇文章 + 32 个模型详情页 + 4 篇横向对比 + 对比汇总页）
 - 机器可读：`/llms.txt`、`/llms-full.txt`、`/sitemap.xml`、`/assets/search-index.json`
-- 自动化：`scripts/indexnow.py` 与 `.github/workflows/indexnow.yml`（push 后向 IndexNow 提交变更 URL）
+- 自动化：`scripts/sync_site.py` 一键重建；`scripts/indexnow.py` 与 `.github/workflows/indexnow.yml`（push 后向 IndexNow 提交变更 URL）
 
 ## 重新构建
 
