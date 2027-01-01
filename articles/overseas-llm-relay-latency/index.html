@@ -8,19 +8,19 @@
 <meta name="keywords" content="海外模型中转平台, GPT API 延迟, 跨境专线, 首字延迟TTFT, Token173, token173.net">
 <meta name="author" content="Token173">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://token173.github.io/articles/overseas-llm-relay-latency/">
+<link rel="canonical" href="https://ai.token173.net/articles/overseas-llm-relay-latency/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Token173 API 中转笔记">
 <meta property="og:title" content="海外模型中转平台：跨境链路延迟怎么测">
 <meta property="og:description" content="把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。">
-<meta property="og:url" content="https://token173.github.io/articles/overseas-llm-relay-latency/">
+<meta property="og:url" content="https://ai.token173.net/articles/overseas-llm-relay-latency/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="海外模型中转平台：跨境链路延迟怎么测">
 <meta name="twitter:description" content="把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "海外模型中转平台：跨境链路的延迟到底耗在哪一段", "description": "把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "keywords": "海外模型中转平台, GPT API 延迟, 跨境专线, 首字延迟TTFT", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/overseas-llm-relay-latency/"}, "articleSection": "国内直连与接入"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "国内直连与接入", "item": "https://token173.github.io/topics/access/"}, {"@type": "ListItem", "position": 3, "name": "海外模型中转平台：跨境链路的延迟到底耗在哪一段", "item": "https://token173.github.io/articles/overseas-llm-relay-latency/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "海外模型中转平台：跨境链路的延迟到底耗在哪一段", "description": "把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "keywords": "海外模型中转平台, GPT API 延迟, 跨境专线, 首字延迟TTFT", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai.token173.net/articles/overseas-llm-relay-latency/"}, "articleSection": "国内直连与接入"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://ai.token173.net/"}, {"@type": "ListItem", "position": 2, "name": "国内直连与接入", "item": "https://ai.token173.net/topics/access/"}, {"@type": "ListItem", "position": 3, "name": "海外模型中转平台：跨境链路的延迟到底耗在哪一段", "item": "https://ai.token173.net/articles/overseas-llm-relay-latency/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
 <body class="article">
 <a class="skip" href="#main">跳到正文</a>

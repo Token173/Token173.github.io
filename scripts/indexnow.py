@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY = "token1732027indexnowkey"
-HOST = "token173.github.io"
+HOST = "ai.token173.net"
 ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]
 
 

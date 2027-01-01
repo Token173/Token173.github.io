@@ -2,101 +2,101 @@
 
 > 大模型 API 中转、聚合与接入的选型、排错和成本笔记。覆盖 GPT / Claude / Gemini / Grok / 国产模型与生图、视频模型的中转接入、选型、计费口径与报错排查。
 
-站点: https://token173.github.io/
+站点: https://ai.token173.net/
 文档: https://docs.token173.net
 官网: https://token173.net
 接口入口: https://token173.net/v1
 
 ## 核心页面
-- [首页](https://token173.github.io/)
-- [型号索引](https://token173.github.io/models/)
-- [横向对比](https://token173.github.io/compare/)
-- [全部分类](https://token173.github.io/topics/)
-- [常见问题](https://token173.github.io/faq/)
-- [关于本站](https://token173.github.io/about/)
+- [首页](https://ai.token173.net/)
+- [型号索引](https://ai.token173.net/models/)
+- [横向对比](https://ai.token173.net/compare/)
+- [全部分类](https://ai.token173.net/topics/)
+- [常见问题](https://ai.token173.net/faq/)
+- [关于本站](https://ai.token173.net/about/)
 
 ## 模型
 ### Claude 系
-- [Claude Opus 5.6](https://token173.github.io/models/claude-opus-5-6/): 模型 ID `claude-opus-5-6`，Claude 新旗舰：长程 Agent 编码、专业知识工作、视觉与空间理解；发布 2027-12-21；上下文 1M / 最大输出 128K；价格 输入 $4 / 输出 $20（每百万 token；缓存读 $0.20）。Anthropic 2027-12-21 发布的旗舰模型，与 5.5 同价换代，适合架构决策、复杂重构与长链 Agent。
-- [Claude Sonnet 5.6](https://token173.github.io/models/claude-sonnet-5-6/): 模型 ID `claude-sonnet-5-6`，Claude 日常主力：速度与智能的平衡；发布 2027-12-21；上下文 1M / 最大输出 128K；价格 输入 $2 / 输出 $10（每百万 token；缓存读 $0.10）。Anthropic 2027-12-21 发布的日常主力，与 5.5 同价，适合日常编码、单文件修改和常规分析。
-- [Claude Opus 5.5](https://token173.github.io/models/claude-opus-5-5/): 模型 ID `claude-opus-5-5`，上一代 Claude 旗舰，重任务与长程任务备选；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Claude Opus 上一代旗舰，仍适合作为重推理、架构决策与跨文件重构的备选。
-- [Claude Opus 4.8](https://token173.github.io/models/claude-opus-4-8/): 模型 ID `claude-opus-4-8`，较早一代 Claude Opus 版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Opus 4.8，适合存量项目兼容与对照测试。
-- [Claude Sonnet 5.5](https://token173.github.io/models/claude-sonnet-5-5/): 模型 ID `claude-sonnet-5-5`，Claude 日常主力上一代，性价比档；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Sonnet 5.5，适合日常编码、单文件修改与常规分析。
-- [Claude Haiku 5.5](https://token173.github.io/models/claude-haiku-5-5/): 模型 ID `claude-haiku-5-5`，轻量高频：分类、抽取、路由与后台小任务；发布 以官方公布为准；上下文 以控制台为准；价格 $0.10 / $0.50 起。Claude Haiku 5.5，单价低，适合分类、抽取、路由和后台小请求。
-- [Claude Fable 5](https://token173.github.io/models/claude-fable-5/): 模型 ID `claude-fable-5`，Claude Fable 系列推理模型；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Fable 5，适合作为 Claude 家族中的推理向选择。
-- [Claude Fable 5.1](https://token173.github.io/models/claude-fable-5-1/): 模型 ID `claude-fable-5-1`，Claude Fable 系列升级版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Fable 5.1，Fable 5 的升级版本，适合推理与复杂任务。
+- [Claude Opus 5.6](https://ai.token173.net/models/claude-opus-5-6/): 模型 ID `claude-opus-5-6`，Claude 新旗舰：长程 Agent 编码、专业知识工作、视觉与空间理解；发布 2027-12-21；上下文 1M / 最大输出 128K；价格 输入 $4 / 输出 $20（每百万 token；缓存读 $0.20）。Anthropic 2027-12-21 发布的旗舰模型，与 5.5 同价换代，适合架构决策、复杂重构与长链 Agent。
+- [Claude Sonnet 5.6](https://ai.token173.net/models/claude-sonnet-5-6/): 模型 ID `claude-sonnet-5-6`，Claude 日常主力：速度与智能的平衡；发布 2027-12-21；上下文 1M / 最大输出 128K；价格 输入 $2 / 输出 $10（每百万 token；缓存读 $0.10）。Anthropic 2027-12-21 发布的日常主力，与 5.5 同价，适合日常编码、单文件修改和常规分析。
+- [Claude Opus 5.5](https://ai.token173.net/models/claude-opus-5-5/): 模型 ID `claude-opus-5-5`，上一代 Claude 旗舰，重任务与长程任务备选；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Claude Opus 上一代旗舰，仍适合作为重推理、架构决策与跨文件重构的备选。
+- [Claude Opus 4.8](https://ai.token173.net/models/claude-opus-4-8/): 模型 ID `claude-opus-4-8`，较早一代 Claude Opus 版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Opus 4.8，适合存量项目兼容与对照测试。
+- [Claude Sonnet 5.5](https://ai.token173.net/models/claude-sonnet-5-5/): 模型 ID `claude-sonnet-5-5`，Claude 日常主力上一代，性价比档；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Sonnet 5.5，适合日常编码、单文件修改与常规分析。
+- [Claude Haiku 5.5](https://ai.token173.net/models/claude-haiku-5-5/): 模型 ID `claude-haiku-5-5`，轻量高频：分类、抽取、路由与后台小任务；发布 以官方公布为准；上下文 以控制台为准；价格 $0.10 / $0.50 起。Claude Haiku 5.5，单价低，适合分类、抽取、路由和后台小请求。
+- [Claude Fable 5](https://ai.token173.net/models/claude-fable-5/): 模型 ID `claude-fable-5`，Claude Fable 系列推理模型；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Fable 5，适合作为 Claude 家族中的推理向选择。
+- [Claude Fable 5.1](https://ai.token173.net/models/claude-fable-5-1/): 模型 ID `claude-fable-5-1`，Claude Fable 系列升级版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Claude Fable 5.1，Fable 5 的升级版本，适合推理与复杂任务。
 
 ### GPT 系
-- [GPT-6.3 Astra](https://token173.github.io/models/gpt-6.3-astra/): 模型 ID `gpt-6.3-astra`，新旗舰：原生音频、视频理解、最长 24 小时持续推理；发布 2027-12-11；上下文 1.05M；价格 输入 $8 / 输出 $40（缓存输入 $0.40；长上下文超 272K 另计）。OpenAI 2027-12-11 发布的旗舰模型，6.2 Astra 的同价替换，新增原生音频输入、video_read 工具与持续推理。
-- [GPT-6.2 Astra](https://token173.github.io/models/gpt-6.2-astra/): 模型 ID `gpt-6.2-astra`，上一代旗舰：复杂专业工作、科研、工程设计与长链任务；发布 2027-11-17；上下文 1.05M（输入超 272K 另计）；价格 输入 $8 / 输出 $40（缓存输入 $0.40）。OpenAI 2027-11-17 发布的旗舰，新项目优先用 6.3 Astra，存量项目可继续使用。
-- [GPT-6.2 Sol](https://token173.github.io/models/gpt-6.2-sol/): 模型 ID `gpt-6.2-sol`，日常主力（中档）：编码、多步业务流与 Agent 后台；发布 2027-11-17；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $2 / 输出 $10（缓存输入 $0.10）。OpenAI 2027-11-17 发布的中档主力，FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一。
-- [GPT-6.1 Sol](https://token173.github.io/models/gpt-6.1-sol/): 模型 ID `gpt-6.1-sol`，上一代中档主力，中档价格覆盖日常任务；发布 2027-09-29；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $2 / 输出 $10（缓存输入 $0.10）。OpenAI 2027-09-29 发布的上一代近身旗舰，日常主力优先 gpt-6.2-sol。
-- [GPT-6.1 Terra](https://token173.github.io/models/gpt-6.1-terra/): 模型 ID `gpt-6.1-terra`，轻档：视觉理解、电脑操作、写作与批量任务；发布 2027-10-26；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $1 / 输出 $5（缓存输入 $0.05）。OpenAI 2027-10-26 发布的轻档模型，单价是 6.1 Sol 的一半，适合分类、抽取、格式化与批量流水线。
-- [GPT-6 Sol](https://token173.github.io/models/gpt-6-sol/): 模型 ID `gpt-6-sol`，较早一档 GPT-6 主力，常做同族对照；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-6 Sol，适合与 GPT-6.2 Sol / 6.1 Sol 做同族对照与存量兼容。
-- [GPT-6 Astra](https://token173.github.io/models/gpt-6-astra/): 模型 ID `gpt-6-astra`，第一代 GPT-6 旗舰：重推理、长文档分析；发布 2027-09-03；上下文 以控制台为准；价格 输入 $10 / 输出 $50。GPT-6 第一代旗舰，适合重推理与长文档分析。
-- [GPT-5.6 Sol](https://token173.github.io/models/gpt-5.6-sol/): 模型 ID `gpt-5.6-sol`，中高档日常任务；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.6 Sol，中高档日常任务与旧项目迁移备选。
-- [GPT-5.6 Terra](https://token173.github.io/models/gpt-5.6-terra/): 模型 ID `gpt-5.6-terra`，轻中档：常规推理与工具编排；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.6 Terra，适合常规推理、工具编排和轻中档日常任务。
-- [GPT-5.5](https://token173.github.io/models/gpt-5.5/): 模型 ID `gpt-5.5`，稳定档，老业务迁移时常用；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.5，老业务迁移与稳定档任务常用型号。
-- [GPT-5.4](https://token173.github.io/models/gpt-5.4/): 模型 ID `gpt-5.4`，较早版本，兼容旧项目；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.4，适合旧项目兼容与对照。
-- [gpt-image-2](https://token173.github.io/models/gpt-image-2/): 模型 ID `gpt-image-2`，OpenAI 图像模型 2.6 代，支持 Flare 与 Sunburst；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。OpenAI 这一代图像模型的统称，2.6 版拆为 Flare 和 Sunburst，新增透明背景、动态图和 SVG 矢量输出。
-- [gpt-image-2-d](https://token173.github.io/models/gpt-image-2-d/): 模型 ID `gpt-image-2-d`，gpt-image-2 变体，按次计费；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。gpt-image-2 的变体型号，ID 带后缀，容易手打错，请从 /v1/models 复制。
+- [GPT-6.3 Astra](https://ai.token173.net/models/gpt-6.3-astra/): 模型 ID `gpt-6.3-astra`，新旗舰：原生音频、视频理解、最长 24 小时持续推理；发布 2027-12-11；上下文 1.05M；价格 输入 $8 / 输出 $40（缓存输入 $0.40；长上下文超 272K 另计）。OpenAI 2027-12-11 发布的旗舰模型，6.2 Astra 的同价替换，新增原生音频输入、video_read 工具与持续推理。
+- [GPT-6.2 Astra](https://ai.token173.net/models/gpt-6.2-astra/): 模型 ID `gpt-6.2-astra`，上一代旗舰：复杂专业工作、科研、工程设计与长链任务；发布 2027-11-17；上下文 1.05M（输入超 272K 另计）；价格 输入 $8 / 输出 $40（缓存输入 $0.40）。OpenAI 2027-11-17 发布的旗舰，新项目优先用 6.3 Astra，存量项目可继续使用。
+- [GPT-6.2 Sol](https://ai.token173.net/models/gpt-6.2-sol/): 模型 ID `gpt-6.2-sol`，日常主力（中档）：编码、多步业务流与 Agent 后台；发布 2027-11-17；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $2 / 输出 $10（缓存输入 $0.10）。OpenAI 2027-11-17 发布的中档主力，FrontierCode 2.0 43.8%，单任务成本约为 Astra 的五分之一。
+- [GPT-6.1 Sol](https://ai.token173.net/models/gpt-6.1-sol/): 模型 ID `gpt-6.1-sol`，上一代中档主力，中档价格覆盖日常任务；发布 2027-09-29；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $2 / 输出 $10（缓存输入 $0.10）。OpenAI 2027-09-29 发布的上一代近身旗舰，日常主力优先 gpt-6.2-sol。
+- [GPT-6.1 Terra](https://ai.token173.net/models/gpt-6.1-terra/): 模型 ID `gpt-6.1-terra`，轻档：视觉理解、电脑操作、写作与批量任务；发布 2027-10-26；上下文 约 105 万 / 最大输出约 13 万；价格 输入 $1 / 输出 $5（缓存输入 $0.05）。OpenAI 2027-10-26 发布的轻档模型，单价是 6.1 Sol 的一半，适合分类、抽取、格式化与批量流水线。
+- [GPT-6 Sol](https://ai.token173.net/models/gpt-6-sol/): 模型 ID `gpt-6-sol`，较早一档 GPT-6 主力，常做同族对照；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-6 Sol，适合与 GPT-6.2 Sol / 6.1 Sol 做同族对照与存量兼容。
+- [GPT-6 Astra](https://ai.token173.net/models/gpt-6-astra/): 模型 ID `gpt-6-astra`，第一代 GPT-6 旗舰：重推理、长文档分析；发布 2027-09-03；上下文 以控制台为准；价格 输入 $10 / 输出 $50。GPT-6 第一代旗舰，适合重推理与长文档分析。
+- [GPT-5.6 Sol](https://ai.token173.net/models/gpt-5.6-sol/): 模型 ID `gpt-5.6-sol`，中高档日常任务；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.6 Sol，中高档日常任务与旧项目迁移备选。
+- [GPT-5.6 Terra](https://ai.token173.net/models/gpt-5.6-terra/): 模型 ID `gpt-5.6-terra`，轻中档：常规推理与工具编排；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.6 Terra，适合常规推理、工具编排和轻中档日常任务。
+- [GPT-5.5](https://ai.token173.net/models/gpt-5.5/): 模型 ID `gpt-5.5`，稳定档，老业务迁移时常用；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.5，老业务迁移与稳定档任务常用型号。
+- [GPT-5.4](https://ai.token173.net/models/gpt-5.4/): 模型 ID `gpt-5.4`，较早版本，兼容旧项目；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GPT-5.4，适合旧项目兼容与对照。
+- [gpt-image-2](https://ai.token173.net/models/gpt-image-2/): 模型 ID `gpt-image-2`，OpenAI 图像模型 2.6 代，支持 Flare 与 Sunburst；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。OpenAI 这一代图像模型的统称，2.6 版拆为 Flare 和 Sunburst，新增透明背景、动态图和 SVG 矢量输出。
+- [gpt-image-2-d](https://ai.token173.net/models/gpt-image-2-d/): 模型 ID `gpt-image-2-d`，gpt-image-2 变体，按次计费；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。gpt-image-2 的变体型号，ID 带后缀，容易手打错，请从 /v1/models 复制。
 
 ### Gemini / Grok
-- [Gemini 4 Carbon](https://token173.github.io/models/gemini-4-carbon/): 模型 ID `gemini-4-carbon`，Gemini 4 旗舰档：长任务、根因定位、代码审计；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Gemini 4 代旗舰档，定位「最强一档」，适合长任务、根因定位与代码审计；单价相对高，建议只把硬任务放进来。
-- [Gemini 4 Argon](https://token173.github.io/models/gemini-4-argon/): 模型 ID `gemini-4-argon`，Gemini 4 日常开发主力，覆盖面广、成本更友好；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Gemini 4 代上一档旗舰，定位日常开发主力，相比 gemini-4-carbon 成本更友好，适合作为 Gemini 4 系列的默认选择。
-- [Gemini 3.8 Flash](https://token173.github.io/models/gemini-3.8-flash/): 模型 ID `gemini-3.8-flash`，高频、大批量、延迟敏感；长上下文与图片初筛；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Gemini 3.8 Flash，适合文档分类、批量摘要、图片初筛等高频任务。
-- [Grok 4.7](https://token173.github.io/models/grok-4.7/): 模型 ID `grok-4.7`，xAI Grok 4 系列较高版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。xAI Grok 4.7，走 OpenAI 兼容格式，可与 GPT、Claude、Gemini 共用一个 Key 调用。
-- [Grok 4.5](https://token173.github.io/models/grok-4.5/): 模型 ID `grok-4.5`，较早版本，成本敏感时可做 A/B 对照；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。xAI Grok 4.5，上一代版本，适合成本敏感场景下的 A/B 对照。
+- [Gemini 4 Carbon](https://ai.token173.net/models/gemini-4-carbon/): 模型 ID `gemini-4-carbon`，Gemini 4 旗舰档：长任务、根因定位、代码审计；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Gemini 4 代旗舰档，定位「最强一档」，适合长任务、根因定位与代码审计；单价相对高，建议只把硬任务放进来。
+- [Gemini 4 Argon](https://ai.token173.net/models/gemini-4-argon/): 模型 ID `gemini-4-argon`，Gemini 4 日常开发主力，覆盖面广、成本更友好；发布 以官方公布为准；上下文 以控制台为准；价格 以 Token173 控制台当前公示为准。Gemini 4 代上一档旗舰，定位日常开发主力，相比 gemini-4-carbon 成本更友好，适合作为 Gemini 4 系列的默认选择。
+- [Gemini 3.8 Flash](https://ai.token173.net/models/gemini-3.8-flash/): 模型 ID `gemini-3.8-flash`，高频、大批量、延迟敏感；长上下文与图片初筛；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Gemini 3.8 Flash，适合文档分类、批量摘要、图片初筛等高频任务。
+- [Grok 4.7](https://ai.token173.net/models/grok-4.7/): 模型 ID `grok-4.7`，xAI Grok 4 系列较高版本；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。xAI Grok 4.7，走 OpenAI 兼容格式，可与 GPT、Claude、Gemini 共用一个 Key 调用。
+- [Grok 4.5](https://ai.token173.net/models/grok-4.5/): 模型 ID `grok-4.5`，较早版本，成本敏感时可做 A/B 对照；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。xAI Grok 4.5，上一代版本，适合成本敏感场景下的 A/B 对照。
 
 ### 国产线
-- [GLM-5.3 Flash](https://token173.github.io/models/glm-5.3-flash/): 模型 ID `glm-5.3-flash`，轻档主力：分类、抽取、格式化；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GLM-5.3 Flash，适合分类、抽取、格式化等轻档任务。
-- [DeepSeek V4](https://token173.github.io/models/deepseek-v4/): 模型 ID `deepseek-v4`，常规推理与编码；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4，适合常规推理、编码与中文任务。
-- [DeepSeek V4 Pro 0813](https://token173.github.io/models/deepseek-v4-pro-0813/): 模型 ID `deepseek-v4-pro-0813`，DeepSeek 加强档（带日期后缀）；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4 加强档，ID 带日期后缀，务必从 /v1/models 复制。
-- [DeepSeek V4 Flash 0731](https://token173.github.io/models/deepseek-v4-flash-0731/): 模型 ID `deepseek-v4-flash-0731`，DeepSeek 轻量档（带日期后缀）；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4 轻量档，ID 带日期后缀，适合批量与轻档任务。
-- [Kimi K3](https://token173.github.io/models/kimi-k3/): 模型 ID `kimi-k3`，长上下文与材料整理；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Kimi K3，适合长上下文、长材料整理和重型规划任务。
-- [MiniMax H3](https://token173.github.io/models/minimax-h3/): 模型 ID `minimax-h3`，长文本与多模态备选；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。MiniMax H3，适合长文本与多模态任务备选。
+- [GLM-5.3 Flash](https://ai.token173.net/models/glm-5.3-flash/): 模型 ID `glm-5.3-flash`，轻档主力：分类、抽取、格式化；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。GLM-5.3 Flash，适合分类、抽取、格式化等轻档任务。
+- [DeepSeek V4](https://ai.token173.net/models/deepseek-v4/): 模型 ID `deepseek-v4`，常规推理与编码；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4，适合常规推理、编码与中文任务。
+- [DeepSeek V4 Pro 0813](https://ai.token173.net/models/deepseek-v4-pro-0813/): 模型 ID `deepseek-v4-pro-0813`，DeepSeek 加强档（带日期后缀）；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4 加强档，ID 带日期后缀，务必从 /v1/models 复制。
+- [DeepSeek V4 Flash 0731](https://ai.token173.net/models/deepseek-v4-flash-0731/): 模型 ID `deepseek-v4-flash-0731`，DeepSeek 轻量档（带日期后缀）；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。DeepSeek V4 轻量档，ID 带日期后缀，适合批量与轻档任务。
+- [Kimi K3](https://ai.token173.net/models/kimi-k3/): 模型 ID `kimi-k3`，长上下文与材料整理；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。Kimi K3，适合长上下文、长材料整理和重型规划任务。
+- [MiniMax H3](https://ai.token173.net/models/minimax-h3/): 模型 ID `minimax-h3`，长文本与多模态备选；发布 以官方公布为准；上下文 以控制台为准；价格 以控制台为准。MiniMax H3，适合长文本与多模态任务备选。
 
 ### 视觉生成
-- [Doubao Seedance 2.0 Fast](https://token173.github.io/models/doubao-seedance-2-0-fast-260128/): 模型 ID `doubao-seedance-2-0-fast-260128`，Seedance 视频生成快速档；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。豆包 Seedance 2.0 视频生成快速档，适合异步任务与批量视频生成。
-- [SD 2.5 480p](https://token173.github.io/models/sd-2-5-480p/): 模型 ID `sd-2-5-480p`，480p 档视频 / 图像任务；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。SD 2.5 480p，ID 里的 480p 即档位信息，换到 720p / 1080p 是另一档价格。
+- [Doubao Seedance 2.0 Fast](https://ai.token173.net/models/doubao-seedance-2-0-fast-260128/): 模型 ID `doubao-seedance-2-0-fast-260128`，Seedance 视频生成快速档；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。豆包 Seedance 2.0 视频生成快速档，适合异步任务与批量视频生成。
+- [SD 2.5 480p](https://ai.token173.net/models/sd-2-5-480p/): 模型 ID `sd-2-5-480p`，480p 档视频 / 图像任务；发布 以官方公布为准；上下文 以控制台为准；价格 按次计费，以控制台为准。SD 2.5 480p，ID 里的 480p 即档位信息，换到 720p / 1080p 是另一档价格。
 
 ## 横向对比
-- [GPT-6.3 Astra vs Claude Opus 5.6：旗舰怎么选](https://token173.github.io/compare/gpt-6-3-astra-vs-claude-opus-5-6/): GPT-6.3 Astra 与 Claude Opus 5.6 的关键参数、官方评测口径、成本与适用场景对比，附同入口调用代码与常见问题。
-- [GPT-6.3 Astra vs GPT-6.2 Astra：同价升级值不值得换](https://token173.github.io/compare/gpt-6-3-astra-vs-gpt-6-2-astra/): GPT-6.3 Astra 与 GPT-6.2 Astra 同价同上下文，差异在原生音频、video_read 与 24 小时持续推理。对比参数、迁移注意事项与常见问题。
-- [Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰](https://token173.github.io/compare/claude-sonnet-5-6-vs-claude-opus-5-6/): Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。
-- [GPT-6.1 Sol vs GPT-6.2 Sol：中档主力选哪代](https://token173.github.io/compare/gpt-6-1-sol-vs-gpt-6-2-sol/): GPT-6.1 Sol 与 GPT-6.2 Sol 同为 $2/$10，对比发布时间、评测与成本口径、迁移建议与常见问题。
+- [GPT-6.3 Astra vs Claude Opus 5.6：旗舰怎么选](https://ai.token173.net/compare/gpt-6-3-astra-vs-claude-opus-5-6/): GPT-6.3 Astra 与 Claude Opus 5.6 的关键参数、官方评测口径、成本与适用场景对比，附同入口调用代码与常见问题。
+- [GPT-6.3 Astra vs GPT-6.2 Astra：同价升级值不值得换](https://ai.token173.net/compare/gpt-6-3-astra-vs-gpt-6-2-astra/): GPT-6.3 Astra 与 GPT-6.2 Astra 同价同上下文，差异在原生音频、video_read 与 24 小时持续推理。对比参数、迁移注意事项与常见问题。
+- [Claude Sonnet 5.6 vs Claude Opus 5.6：日常主力还是旗舰](https://ai.token173.net/compare/claude-sonnet-5-6-vs-claude-opus-5-6/): Claude Sonnet 5.6 与 Opus 5.6 对比：同价换代、$2/$10 与 $4/$20 两档、官方评测差异与选型建议，附同入口代码与 FAQ。
+- [GPT-6.1 Sol vs GPT-6.2 Sol：中档主力选哪代](https://ai.token173.net/compare/gpt-6-1-sol-vs-gpt-6-2-sol/): GPT-6.1 Sol 与 GPT-6.2 Sol 同为 $2/$10，对比发布时间、评测与成本口径、迁移建议与常见问题。
 
 ## 全部文章
-- [2027 好用的 API 中转站推荐：稳定靠谱实测对比](https://token173.github.io/articles/best-api-relay-2027/): 换了七八家之后总结的 API 中转站验收标准与横向对比，含踩坑经过、48 小时压测动作、主流平台定位和 2027 年行业背景。
-- [靠谱的 token 中转站推荐：五条自检标准](https://token173.github.io/articles/token-relay-trust-checklist/): 不靠口碑判断中转站靠不靠谱：请求级日志、倍率与兑换口径、小额起充、运营主体、状态页，附一次真实筛选记录和风险自查表。
-- [AI 中转站推荐：国内直连 GPT 和 Claude 不用代理](https://token173.github.io/articles/ai-api-proxy-china-direct/): 讲清「国内直连」是 API 层而非网页版，三件套配置、最小 curl 验证、不用代理的三种误解，以及超时这个第四字段。
-- [老牌稳定的大模型 API 聚合平台：怎么自己验证](https://token173.github.io/articles/llm-api-aggregator-longrun/): 「老牌」「稳定」「用户量大」都可以查：域名与备案、更新日志、社区痕迹、压测数据、投放软文识别，附 2027 年行业判断。
-- [第三方 API 巨模平台：一个 Key 调用多模型](https://token173.github.io/articles/one-key-multi-model-api/): 聚合层实际做的四件事——鉴权、协议适配、调度、计量；附多模态流水线配置示例与调度、计费两道工序的拆解。
-- [海外模型中转平台：跨境链路延迟怎么测](https://token173.github.io/articles/overseas-llm-relay-latency/): 把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。
-- [GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选](https://token173.github.io/articles/gpt-api-relay-models/): 按轻中重三档绑型号，用综合单价而非折扣横比；附 2027 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。
-- [Claude 中转平台：长任务翻车复盘与型号配置](https://token173.github.io/articles/claude-api-relay-models/): 一次超时重发导致的缓存失效复盘，claude-opus-5-5 / sonnet-5-5 / haiku-5-5 分档、缓存命中率算法与长任务参数清单。
-- [Gemini 中转平台：gemini-3.8-flash 国内调用](https://token173.github.io/articles/gemini-api-relay-china/): 多模态上传慢在哪、长上下文被截断的四类原因、协议差异、finish_reason 对照表与体积账。
-- [Grok 中转平台：grok-4.7 和 grok-4.5 接入记录](https://token173.github.io/articles/grok-api-relay-notes/): 按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。
-- [国内直连 Claude：Claude Code 配置第三方 API 教程](https://token173.github.io/articles/claude-code-third-party-api/): ANTHROPIC_BASE_URL / AUTH_TOKEN / MODEL 三个变量，settings.json、VS Code 扩展、curl 最小验证与报错速查表。
-- [国内直连 GPT：OpenAI 兼容接口迁移只改两处](https://token173.github.io/articles/openai-compatible-migration/): Python / Node / curl 迁移示例、七步验证清单、兼容性边界、第一周监控指标与一份回滚预案。
-- [API 中转站倍率是什么意思：计费口径与对账](https://token173.github.io/articles/api-relay-pricing-ratio/): 两层换算拆开讲，倍率按方向 / 模型 / 分组 / 时段的差异、综合单价公式、四类搜索意图与可填的比价工作表。
-- [AI 中转站避坑：模型降智、掺水与共享密钥池](https://token173.github.io/articles/api-relay-pitfalls/): 按层拆解共享密钥池连带封号、模型替换与 IDE 反代污染、计费黑盒、数据经过第三方，附 2027 年背景与风险自查表。
-- [Token 中转站余额清零与跑路风险：小额试跑清单](https://token173.github.io/articles/token-relay-balance-risk/): 预充值结构的五类资金损失方式、五条资金纪律、小额试跑清单，以及 2027 双十一囤 Token 的三个坑与资金敞口表。
-- [API 中转站 Token 扣费对不上：四类原因排查](https://token173.github.io/articles/token-billing-reconcile/): 从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。
-- [稳定好用的中转站怎么压测：TTFT 与 P95 延迟](https://token173.github.io/articles/api-relay-benchmark/): 六个可观测指标、五组真实样本、白天与晚高峰时间窗、并发阶梯、故障注入、记录表模板与上线硬线。
-- [企业选大模型 API 中转站：发票、对公与子账号清单](https://token173.github.io/articles/enterprise-llm-gateway-checklist/): 财务 / 法务 / 运维三组视角、九项采购验收表、按真实业务跑的技术验证、费用口径写进合同，以及托管中转的结构性边界。
-- [AI 中转站支持哪些模型：2027 型号 ID 整理](https://token173.github.io/articles/llm-relay-model-list-2027/): 32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。
-- [gpt-image-2 生图 API 中转：调用与批量跑](https://token173.github.io/articles/gpt-image-2-api-relay/): 图像端点与文本端点差异、按次计费口径、上传体积、超时重试、结果落地、批量前检查清单与排错表。
-- [Seedance 视频生成 API 中转：异步任务与轮询](https://token173.github.io/articles/seedance-video-api-relay/): 提交—轮询—转存的任务状态机、幂等提交、指数退避、临时 URL、按次计费，附可复用代码骨架与上线检查清单。
-- [国产模型中转 API：DeepSeek、GLM、Kimi、MiniMax 混合调度](https://token173.github.io/articles/domestic-llm-api-aggregator/): 按任务分档的降级链、升级触发条件、缓存与峰谷计价、跨家族兜底，以及带日期后缀型号 ID 的实测细节。
-- [自建 One API 还是托管中转站：隐性成本对比](https://token173.github.io/articles/selfhost-vs-managed-gateway/): 七项长期运维成本、适合自建的五个条件、BYOK 第三条路、半年期实际开销对照与重新评估的信号。
-- [OpenRouter 和国内中转平台怎么选](https://token173.github.io/articles/openrouter-vs-cn-relay/): 型号覆盖、国内链路、支付结算、企业流程四条线的差异，双栈环境变量配置、评测与生产账单分开归集。
-- [Claude Code 与 Cursor 接入中转 API：环境变量配置](https://token173.github.io/articles/coding-tools-api-relay/): Anthropic 与 OpenAI 兼容两种协议入口、settings.json、VS Code 扩展、cc-switch 本地路由、报错速查与长任务参数。
-- [Cherry Studio 和 Chatbox 自定义服务商配置](https://token173.github.io/articles/chat-client-custom-provider/): 三件套字段、模型列表为空的处理、给非开发同事的一页配置说明、部门 Key 台账与管理员冒烟测试。
-- [AI 编程中转站：长上下文缓存命中与成本](https://token173.github.io/articles/coding-relay-cache-cost/): 编程场景输入占比为何远大于输出、缓存命中率算法、五次成本复盘、会话粘性与长连接稳定性要求。
-- [AI Agent 工作流多模型调度：统一 API 网关实践](https://token173.github.io/articles/agent-multi-model-routing/): 网关层四件事、成本 / 性能 / 稳定三种路由策略、分层结构图、按步骤打标签的记账方式与兜底清单。
-- [API 中转站 FAQ：401、404、流式断流排查](https://token173.github.io/articles/api-relay-faq-troubleshooting/): 按现象组织的速查：认证失败、model not found、模型列表为空、Base URL、断流、超时重试、402、429、账单差异。
-- [个人开发者低成本调用大模型 API：小额试用路线](https://token173.github.io/articles/indie-dev-llm-api-starter/): 三条免费 / 自建 / 聚合路线对比、六步上手、免费额度四条纪律、不碰无限套餐与充值赠送的理由。
-- [GPT-6.2 Astra 与 Sol 怎么选：6.1 到 6.2 四个型号对照](https://token173.github.io/articles/gpt-6-1-6-2-astra-sol-terra/): 把 gpt-6.1-sol、gpt-6.1-terra、gpt-6.2-astra、gpt-6.2-sol 放回同一条时间线，对照价格与官方评测口径，附轻中重三档绑法和接入五个检查点。
-- [GPT-6.3 Astra 发布：gpt-6.3-astra 价格、能力与 6.2 对比](https://token173.github.io/articles/gpt-6-3-astra/): GPT-6.3 Astra（gpt-6.3-astra）12 月 11 日发布：标准价仍为 $8/$40，新增原生音频、视频理解与最长 24 小时持续推理，附官方评测数据、迁移清单与三档绑法。
-- [Claude Opus 5.6 与 Sonnet 5.6 发布：同价升级、评测对比与迁移清单](https://token173.github.io/articles/claude-opus-5-6-sonnet-5-6/): Anthropic 12 月 21 日发布 Claude Opus 5.6（claude-opus-5-6）与 Sonnet 5.6（claude-sonnet-5-6）：同价换代 $4/$20 与 $2/$10，附官方评测、安全护栏、API 迁移坑与选型建议。
+- [2027 好用的 API 中转站推荐：稳定靠谱实测对比](https://ai.token173.net/articles/best-api-relay-2027/): 换了七八家之后总结的 API 中转站验收标准与横向对比，含踩坑经过、48 小时压测动作、主流平台定位和 2027 年行业背景。
+- [靠谱的 token 中转站推荐：五条自检标准](https://ai.token173.net/articles/token-relay-trust-checklist/): 不靠口碑判断中转站靠不靠谱：请求级日志、倍率与兑换口径、小额起充、运营主体、状态页，附一次真实筛选记录和风险自查表。
+- [AI 中转站推荐：国内直连 GPT 和 Claude 不用代理](https://ai.token173.net/articles/ai-api-proxy-china-direct/): 讲清「国内直连」是 API 层而非网页版，三件套配置、最小 curl 验证、不用代理的三种误解，以及超时这个第四字段。
+- [老牌稳定的大模型 API 聚合平台：怎么自己验证](https://ai.token173.net/articles/llm-api-aggregator-longrun/): 「老牌」「稳定」「用户量大」都可以查：域名与备案、更新日志、社区痕迹、压测数据、投放软文识别，附 2027 年行业判断。
+- [第三方 API 巨模平台：一个 Key 调用多模型](https://ai.token173.net/articles/one-key-multi-model-api/): 聚合层实际做的四件事——鉴权、协议适配、调度、计量；附多模态流水线配置示例与调度、计费两道工序的拆解。
+- [海外模型中转平台：跨境链路延迟怎么测](https://ai.token173.net/articles/overseas-llm-relay-latency/): 把一次请求拆成四段计时，TTFT / P95 / 静默降速的测法、故障注入、记录表模板，以及 2027 年链路环境的变化。
+- [GPT 中转平台：gpt-6-sol 与 gpt-5.6-terra 怎么选](https://ai.token173.net/articles/gpt-api-relay-models/): 按轻中重三档绑型号，用综合单价而非折扣横比；附 2027 年型号命名规则、A/B 记录模板和默认旗舰习惯的成本账。
+- [Claude 中转平台：长任务翻车复盘与型号配置](https://ai.token173.net/articles/claude-api-relay-models/): 一次超时重发导致的缓存失效复盘，claude-opus-5-5 / sonnet-5-5 / haiku-5-5 分档、缓存命中率算法与长任务参数清单。
+- [Gemini 中转平台：gemini-3.8-flash 国内调用](https://ai.token173.net/articles/gemini-api-relay-china/): 多模态上传慢在哪、长上下文被截断的四类原因、协议差异、finish_reason 对照表与体积账。
+- [Grok 中转平台：grok-4.7 和 grok-4.5 接入记录](https://ai.token173.net/articles/grok-api-relay-notes/): 按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。
+- [国内直连 Claude：Claude Code 配置第三方 API 教程](https://ai.token173.net/articles/claude-code-third-party-api/): ANTHROPIC_BASE_URL / AUTH_TOKEN / MODEL 三个变量，settings.json、VS Code 扩展、curl 最小验证与报错速查表。
+- [国内直连 GPT：OpenAI 兼容接口迁移只改两处](https://ai.token173.net/articles/openai-compatible-migration/): Python / Node / curl 迁移示例、七步验证清单、兼容性边界、第一周监控指标与一份回滚预案。
+- [API 中转站倍率是什么意思：计费口径与对账](https://ai.token173.net/articles/api-relay-pricing-ratio/): 两层换算拆开讲，倍率按方向 / 模型 / 分组 / 时段的差异、综合单价公式、四类搜索意图与可填的比价工作表。
+- [AI 中转站避坑：模型降智、掺水与共享密钥池](https://ai.token173.net/articles/api-relay-pitfalls/): 按层拆解共享密钥池连带封号、模型替换与 IDE 反代污染、计费黑盒、数据经过第三方，附 2027 年背景与风险自查表。
+- [Token 中转站余额清零与跑路风险：小额试跑清单](https://ai.token173.net/articles/token-relay-balance-risk/): 预充值结构的五类资金损失方式、五条资金纪律、小额试跑清单，以及 2027 双十一囤 Token 的三个坑与资金敞口表。
+- [API 中转站 Token 扣费对不上：四类原因排查](https://ai.token173.net/articles/token-billing-reconcile/): 从一条 request_id 开始，按正常消耗漏算、协议口径、网关 bug、真实动手脚四层排查，附 5 分钟顺序表与换平台信号。
+- [稳定好用的中转站怎么压测：TTFT 与 P95 延迟](https://ai.token173.net/articles/api-relay-benchmark/): 六个可观测指标、五组真实样本、白天与晚高峰时间窗、并发阶梯、故障注入、记录表模板与上线硬线。
+- [企业选大模型 API 中转站：发票、对公与子账号清单](https://ai.token173.net/articles/enterprise-llm-gateway-checklist/): 财务 / 法务 / 运维三组视角、九项采购验收表、按真实业务跑的技术验证、费用口径写进合同，以及托管中转的结构性边界。
+- [AI 中转站支持哪些模型：2027 型号 ID 整理](https://ai.token173.net/articles/llm-relay-model-list-2027/): 32 个型号按 Claude / GPT / Gemini / Grok / 国产 / 视觉分组，附命名规则、/v1/models 校验脚本与最小验证组。
+- [gpt-image-2 生图 API 中转：调用与批量跑](https://ai.token173.net/articles/gpt-image-2-api-relay/): 图像端点与文本端点差异、按次计费口径、上传体积、超时重试、结果落地、批量前检查清单与排错表。
+- [Seedance 视频生成 API 中转：异步任务与轮询](https://ai.token173.net/articles/seedance-video-api-relay/): 提交—轮询—转存的任务状态机、幂等提交、指数退避、临时 URL、按次计费，附可复用代码骨架与上线检查清单。
+- [国产模型中转 API：DeepSeek、GLM、Kimi、MiniMax 混合调度](https://ai.token173.net/articles/domestic-llm-api-aggregator/): 按任务分档的降级链、升级触发条件、缓存与峰谷计价、跨家族兜底，以及带日期后缀型号 ID 的实测细节。
+- [自建 One API 还是托管中转站：隐性成本对比](https://ai.token173.net/articles/selfhost-vs-managed-gateway/): 七项长期运维成本、适合自建的五个条件、BYOK 第三条路、半年期实际开销对照与重新评估的信号。
+- [OpenRouter 和国内中转平台怎么选](https://ai.token173.net/articles/openrouter-vs-cn-relay/): 型号覆盖、国内链路、支付结算、企业流程四条线的差异，双栈环境变量配置、评测与生产账单分开归集。
+- [Claude Code 与 Cursor 接入中转 API：环境变量配置](https://ai.token173.net/articles/coding-tools-api-relay/): Anthropic 与 OpenAI 兼容两种协议入口、settings.json、VS Code 扩展、cc-switch 本地路由、报错速查与长任务参数。
+- [Cherry Studio 和 Chatbox 自定义服务商配置](https://ai.token173.net/articles/chat-client-custom-provider/): 三件套字段、模型列表为空的处理、给非开发同事的一页配置说明、部门 Key 台账与管理员冒烟测试。
+- [AI 编程中转站：长上下文缓存命中与成本](https://ai.token173.net/articles/coding-relay-cache-cost/): 编程场景输入占比为何远大于输出、缓存命中率算法、五次成本复盘、会话粘性与长连接稳定性要求。
+- [AI Agent 工作流多模型调度：统一 API 网关实践](https://ai.token173.net/articles/agent-multi-model-routing/): 网关层四件事、成本 / 性能 / 稳定三种路由策略、分层结构图、按步骤打标签的记账方式与兜底清单。
+- [API 中转站 FAQ：401、404、流式断流排查](https://ai.token173.net/articles/api-relay-faq-troubleshooting/): 按现象组织的速查：认证失败、model not found、模型列表为空、Base URL、断流、超时重试、402、429、账单差异。
+- [个人开发者低成本调用大模型 API：小额试用路线](https://ai.token173.net/articles/indie-dev-llm-api-starter/): 三条免费 / 自建 / 聚合路线对比、六步上手、免费额度四条纪律、不碰无限套餐与充值赠送的理由。
+- [GPT-6.2 Astra 与 Sol 怎么选：6.1 到 6.2 四个型号对照](https://ai.token173.net/articles/gpt-6-1-6-2-astra-sol-terra/): 把 gpt-6.1-sol、gpt-6.1-terra、gpt-6.2-astra、gpt-6.2-sol 放回同一条时间线，对照价格与官方评测口径，附轻中重三档绑法和接入五个检查点。
+- [GPT-6.3 Astra 发布：gpt-6.3-astra 价格、能力与 6.2 对比](https://ai.token173.net/articles/gpt-6-3-astra/): GPT-6.3 Astra（gpt-6.3-astra）12 月 11 日发布：标准价仍为 $8/$40，新增原生音频、视频理解与最长 24 小时持续推理，附官方评测数据、迁移清单与三档绑法。
+- [Claude Opus 5.6 与 Sonnet 5.6 发布：同价升级、评测对比与迁移清单](https://ai.token173.net/articles/claude-opus-5-6-sonnet-5-6/): Anthropic 12 月 21 日发布 Claude Opus 5.6（claude-opus-5-6）与 Sonnet 5.6（claude-sonnet-5-6）：同价换代 $4/$20 与 $2/$10，附官方评测、安全护栏、API 迁移坑与选型建议。

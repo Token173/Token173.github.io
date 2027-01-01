@@ -8,19 +8,19 @@
 <meta name="keywords" content="grok中转平台, grok-4.7接入, Grok API国内, model not found, Token173, token173.net">
 <meta name="author" content="Token173">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://token173.github.io/articles/grok-api-relay-notes/">
+<link rel="canonical" href="https://ai.token173.net/articles/grok-api-relay-notes/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Token173 API 中转笔记">
 <meta property="og:title" content="Grok 中转平台：grok-4.7 和 grok-4.5 接入记录">
 <meta property="og:description" content="按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。">
-<meta property="og:url" content="https://token173.github.io/articles/grok-api-relay-notes/">
+<meta property="og:url" content="https://ai.token173.net/articles/grok-api-relay-notes/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Grok 中转平台：grok-4.7 和 grok-4.5 接入记录">
 <meta name="twitter:description" content="按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316509b'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Grok 中转接入记录：从 404 到跑通，中间踩了几个不大不小的坑", "description": "按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "keywords": "grok中转平台, grok-4.7接入, Grok API国内, model not found", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://token173.github.io/articles/grok-api-relay-notes/"}, "articleSection": "模型与型号专题"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://token173.github.io/"}, {"@type": "ListItem", "position": 2, "name": "模型与型号专题", "item": "https://token173.github.io/topics/models/"}, {"@type": "ListItem", "position": 3, "name": "Grok 中转接入记录：从 404 到跑通，中间踩了几个不大不小的坑", "item": "https://token173.github.io/articles/grok-api-relay-notes/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Grok 中转接入记录：从 404 到跑通，中间踩了几个不大不小的坑", "description": "按天记录的接入日志：404、SSE 解析、账单异常、并发压测、/v1/models 校验脚本，附可复用的记录模板。", "datePublished": "2027-12-31", "dateModified": "2027-12-31", "inLanguage": "zh-CN", "keywords": "grok中转平台, grok-4.7接入, Grok API国内, model not found", "author": {"@type": "Organization", "name": "Token173"}, "publisher": {"@type": "Organization", "name": "Token173", "url": "https://token173.net/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ai.token173.net/articles/grok-api-relay-notes/"}, "articleSection": "模型与型号专题"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://ai.token173.net/"}, {"@type": "ListItem", "position": 2, "name": "模型与型号专题", "item": "https://ai.token173.net/topics/models/"}, {"@type": "ListItem", "position": 3, "name": "Grok 中转接入记录：从 404 到跑通，中间踩了几个不大不小的坑", "item": "https://ai.token173.net/articles/grok-api-relay-notes/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Token173", "url": "https://token173.net/"}</script>
 </head>
 <body class="article">
 <a class="skip" href="#main">跳到正文</a>
